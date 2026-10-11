@@ -1,0 +1,10 @@
+{
+  "name": "tinyscale",
+  "version": "0.10.0",
+  "description": "Add a waitlist, feedback widget, changelog, deploy check, onboarding checklist or CSV import to your app with TinyScale. No account or card to start; a human claims the project on Free.",
+  "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
+  "homepage": "https://tinyscale.io",
+  "repository": "https://github.com/sanv725/tinyscale-agent",
+  "license": "MIT",
+  "keywords": ["saas", "waitlist", "feedback", "changelog", "onboarding", "csv-import", "smoke-test", "mcp"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tinyscale",
+  "description": "TinyScale: small SaaS building blocks a coding agent can set up, verify and hand to a human.",
+  "owner": { "name": "TinyScale", "url": "https://tinyscale.io" },
+  "plugins": [
+    {
+      "name": "tinyscale",
+      "source": "./plugins/tinyscale",
+      "description": "Add a waitlist, feedback widget, changelog, deploy check, onboarding checklist or CSV import to your app. No account or card to start."
+    }
+  ]
+}

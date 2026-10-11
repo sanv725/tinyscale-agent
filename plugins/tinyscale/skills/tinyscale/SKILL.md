@@ -1,0 +1,68 @@
+---
+name: tinyscale
+description: Add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
+---
+
+# TinyScale
+
+TinyScale gives the user's app hosted building blocks you can set up end to end:
+create a 72-hour preview project, wire the embed into their code, prove it works
+with a real result, then hand the project to the human to claim on Free.
+
+## Tools
+
+Prefer the `tinyscale` MCP tools (from `npx -y tinyscale mcp`, run in the project
+root). If they are unavailable, use the CLI with the same flow:
+`npx -y tinyscale <command>` (run `npx -y tinyscale --help`).
+
+Credentials are stored in `.tinyscale/` in the project. Never read, print or
+commit that directory; it is git-ignored automatically.
+
+## Flow
+
+1. **Discover.** Call `tinyscale_discover` to see products and current preview limits.
+2. **Create the project once.** Call `tinyscale_workspace_create` with the app's
+   name and the products you need (`tinywaitlist`, `tinychangelog`, `tinyactivate`,
+   `tinyimport`, `tinydemo`, `tinycite`). TinyFeedback and TinyCheck are always
+   included. Calling it again with the same inputs resumes the same project; changing
+   inputs after creation fails with `workspace_configuration_conflict`.
+3. **Read the product guide before configuring.** Contracts are versioned and exact:
+   - Waitlist: https://api.tinyscale.io/tinywaitlist.md
+   - Changelog: https://api.tinyscale.io/tinychangelog.md
+   - Feedback and Check: https://api.tinyscale.io/agent.md
+   - Onboarding checklist: https://api.tinyscale.io/tinyactivate.md
+   - CSV import: https://api.tinyscale.io/tinyimport.md
+   - Walkthrough: https://api.tinyscale.io/tinydemo.md
+   - AI visibility: https://api.tinyscale.io/tinycite.md
+4. **Configure with the user's real details** (product name, description, consent
+   text, privacy URL, exact HTTPS origins). Ask if you do not know them; do not invent
+   a privacy policy or consent wording.
+5. **Embed** the returned loader script in the app's layout or page for the configured
+   origin, following the framework's conventions (for example a `<Script>` in Next.js,
+   the layout `<head>` in Astro or SvelteKit).
+6. **Verify with a real result** - this is required before handing off:
+   - Waitlist: in Preview the widget shows a synthetic test button and collects no
+     email; click it on the deployed page, then `tinywaitlist_summary` must show a
+     confirmed test signup.
+   - Feedback: submit a synthetic message through the widget, take the
+     `submissionId` from the `tinyfeedback:received` event, then
+     `tinyfeedback_submission_verify`.
+   - Check: enroll the origin, publish the returned challenge file at its well-known
+     path, confirm, create a suite, run it, poll `tinycheck_run_read` until terminal.
+     Only `verified: true` is a pass.
+   - Changelog: `tinychangelog_create` a draft from changes you actually made; it stays
+     private until the owner publishes it.
+   Widgets and checks need a deployed HTTPS origin; a `localhost` page is not enough.
+7. **Hand off.** Show the user what you verified, then call `tinyscale_workspace_claim`.
+   It opens the private claim page in their browser. Tell them: sign in, claim the
+   project (no payment), then approve anything public in the console - accepting real
+   waitlist emails, publishing release notes or demos.
+
+## Rules
+
+- Reuse the same idempotency key when retrying after a timeout; never create extra
+  projects to get around a limit. Preview limits are small and hard-stop.
+- Never put customer data, secrets or personal information in tool inputs.
+- TinyScale is a sidecar: keep the user's app working if TinyScale is unreachable
+  (load embeds asynchronously; do not block rendering or core requests on them).
+- Report limits honestly. Claiming is free; there is no automatic paid upgrade.
