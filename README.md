@@ -1,10 +1,27 @@
 # TinyScale
 
-Small SaaS building blocks your coding agent can set up, verify, and hand to you.
+## Try a real result without signing in
 
-Ask your agent to *"add a launch waitlist"* or *"add a feedback widget and a changelog"*. It creates a
-TinyScale project with **no account and no card**, wires the embed into your app, proves it works with a
-real result, then opens a claim page so you keep it on the Free plan.
+With Node.js 20 or later, run one of these commands in a fresh folder.
+
+~~~sh
+npx -y tinyscale@0.11.0 try waitlist
+npx -y tinyscale@0.11.0 try import
+npx -y tinyscale@0.11.0 csv validate ./customers.csv
+~~~
+
+The waitlist command creates a private 72-hour preview. Look for `verified: true`,
+`state: "confirmed"` and `realEmailSent: false`. Retry in the same folder to reuse the
+sample. This checks the signup service. Test your deployed embed separately.
+
+The import sample finds one valid and one invalid integer locally. The file command
+checks CSV structure locally up to 1 MiB and 1,000 rows. It returns counts or a
+bounded error code. Neither command uploads a file or creates a workspace.
+
+In local MCP, call `tinyscale_discover` with `{}`, then `tinyscale_try` with
+`{"product":"waitlist"}` or `{"product":"import"}`. Stop after verification.
+Use a separate project folder for a custom integration. Ask an owner to claim
+only when persistence or a protected action requires it. No automatic charges.
 
 | Product | What you get |
 | --- | --- |
@@ -16,6 +33,12 @@ real result, then opens a claim page so you keep it on the Free plan.
 | **TinyImport** | CSV upload, column mapping and validation; your backend pulls approved rows |
 | **TinyDemo** | Captured walkthrough of a page you own, reviewed before publishing |
 | **TinyCite** | Report on how AI answers describe your product, with suggested page fixes |
+
+Discovery reads the live catalog without sending a workspace credential. For
+a private, unverified list use `workspace discover --offline` or pass
+`{"offline":true}` to `tinyscale_discover`. Set `DO_NOT_TRACK=1` for the CLI
+or local MCP to skip optional request metrics and channel attribution. Operational
+records still enforce quotas and retain results.
 
 ## Use it from a coding agent (MCP)
 
@@ -56,6 +79,7 @@ npx tinyscale workspace discover                      # products and preview lim
 npx tinyscale workspace create --name "My app" --products tinywaitlist,tinychangelog
 npx tinyscale waitlist create --configuration-json '{...}'
 npx tinyscale workspace claim                          # human claims the project, no payment
+npx tinyscale workspace connect --code CODE            # reconnect a claimed project (code from its console page)
 npx tinyscale --help
 ```
 

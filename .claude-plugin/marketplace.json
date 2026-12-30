@@ -6,7 +6,7 @@
     {
       "name": "tinyscale",
       "source": "./plugins/tinyscale",
-      "description": "Add a waitlist, feedback widget, changelog, deploy check, onboarding checklist or CSV import to your app. No account or card to start."
+      "description": "Verify a waitlist signup or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports."
     }
   ]
 }

@@ -18,6 +18,15 @@ root). If they are unavailable, use the CLI with the same flow:
 Credentials are stored in `.tinyscale/` in the project. Never read, print or
 commit that directory; it is git-ignored automatically.
 
+## Quick verification
+
+For a sample, call `tinyscale_discover` with `{}` and check availability and limits.
+Offline results are unverified. In a fresh folder call `tinyscale_try` with
+`{"product":"waitlist"}`. Check verified=true, state=confirmed and realEmailSent=false.
+Retry in place. Never replace another project's state. Use `{"product":"import"}`
+for a local integer check with one valid row and one invalid row. Stop after the
+sample. Do not claim, publish or open a browser for a sample.
+
 ## Flow
 
 1. **Discover.** Call `tinyscale_discover` to see products and current preview limits.
@@ -53,10 +62,17 @@ commit that directory; it is git-ignored automatically.
    - Changelog: `tinychangelog_create` a draft from changes you actually made; it stays
      private until the owner publishes it.
    Widgets and checks need a deployed HTTPS origin; a `localhost` page is not enough.
-7. **Hand off.** Show the user what you verified, then call `tinyscale_workspace_claim`.
+7. **Hand off.** Report the result. Only call `tinyscale_workspace_claim` when the owner wants to keep or publish the project.
    It opens the private claim page in their browser. Tell them: sign in, claim the
    project (no payment), then approve anything public in the console - accepting real
    waitlist emails, publishing release notes or demos.
+
+## Reconnecting a claimed project
+
+If the human already claimed the project but this folder has no `.tinyscale/` state (a fresh clone,
+a new computer), do not create a new project. Ask them to open the project in the TinyScale console,
+choose **Connect a new agent**, and give you the one-time code. Call `tinyscale_workspace_connect` with
+it (CLI: `npx -y tinyscale workspace connect --code CODE`). The previous agent credential stops working.
 
 ## Rules
 
