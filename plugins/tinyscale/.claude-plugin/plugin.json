@@ -1,10 +1,10 @@
 {
   "name": "tinyscale",
-  "version": "0.17.0",
-  "description": "Optimize images locally with TinyOptimize. Summarize logs with TinyLogs. Mask text with TinyRedact. Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
+  "version": "0.18.1",
+  "description": "Convert CSV and JSON with TinyTransform. Optimize images locally with TinyOptimize. Summarize logs with TinyLogs. Mask text with TinyRedact. Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
   "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "homepage": "https://tinyscale.io",
   "repository": "https://github.com/sanv725/tinyscale-agent",
   "license": "MIT",
-  "keywords": ["tinyoptimize", "tinylogs", "ndjson", "saas", "waitlist", "feedback", "changelog", "onboarding", "csv-import", "smoke-test", "product-demo", "ai-visibility", "mcp"]
+  "keywords": ["tinytransform", "tinyoptimize", "tinylogs", "ndjson", "saas", "waitlist", "feedback", "changelog", "onboarding", "csv-import", "smoke-test", "product-demo", "ai-visibility", "mcp"]
 }

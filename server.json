@@ -2,15 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sanv725/tinyscale-agent",
   "title": "TinyScale",
-  "description": "Optimize images with TinyOptimize, summarize logs, mask text, validate CSV and diff exports locally.",
+  "description": "Convert CSV, JSON and NDJSON with TinyTransform. Diff exports and optimize images locally.",
   "websiteUrl": "https://tinyscale.io",
   "repository": { "url": "https://github.com/sanv725/tinyscale-agent", "source": "github" },
-  "version": "0.17.0",
+  "version": "0.18.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tinyscale",
-      "version": "0.17.0",
+      "version": "0.18.1",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }
