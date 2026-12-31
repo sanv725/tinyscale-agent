@@ -1,9 +1,19 @@
 # TinyScale
 
+## Check for breaking API changes locally
+
+~~~sh
+npx -y tinyscale@0.13.0 contract check --before old.json --after new.json
+~~~
+
+TinyContract checks JSON Schema objects and a subset of OpenAPI 3.1 JSON. For standalone responses add `--direction response`. Exit 0 means compatible within the supported rules, 1 means breaking and 2 means unknown or invalid. Inspect the first change and its synthetic example. Never approve an unknown result automatically.
+
+Use the local MCP tool `tinycontract_check` with version `tinycontract.v1` and two inline JSON strings named `before` and `after`. The CLI and [browser](https://tinyscale.io/products/tinycontract) process files locally. Hosted MCP and [HTTP checks](https://api.tinyscale.io/tinycontract.md) send inputs to TinyScale. Only use those with authorized, non-sensitive data.
+
 ## Compare two exports locally
 
 ~~~sh
-npx -y tinyscale@0.12.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.13.0 diff compare before.csv after.csv --key id
 ~~~
 
 TinyDiff compares by unique key without uploading files. Exit 1 means differences. Use local MCP tool `tinydiff_compare` for small examples. Read the [TinyDiff guide](https://api.tinyscale.io/tinydiff.md) before using hosted comparisons.
@@ -13,9 +23,9 @@ TinyDiff compares by unique key without uploading files. Exit 1 means difference
 With Node.js 20 or later, run one of these commands in a fresh folder.
 
 ~~~sh
-npx -y tinyscale@0.12.0 try waitlist
-npx -y tinyscale@0.12.0 try import
-npx -y tinyscale@0.12.0 csv validate ./customers.csv
+npx -y tinyscale@0.13.0 try waitlist
+npx -y tinyscale@0.13.0 try import
+npx -y tinyscale@0.13.0 csv validate ./customers.csv
 ~~~
 
 The waitlist command creates a private 72-hour preview. Look for `verified: true`,

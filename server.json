@@ -2,15 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sanv725/tinyscale-agent",
   "title": "TinyScale",
-  "description": "Compare CSV and JSON with TinyDiff. Test waitlists, imports, feedback and deploys without signup.",
+  "description": "Check OpenAPI and JSON schemas with TinyContract. Compare exports, validate CSV and test deploys.",
   "websiteUrl": "https://tinyscale.io",
   "repository": { "url": "https://github.com/sanv725/tinyscale-agent", "source": "github" },
-  "version": "0.12.0",
+  "version": "0.13.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tinyscale",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }

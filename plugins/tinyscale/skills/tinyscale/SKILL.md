@@ -1,6 +1,6 @@
 ---
 name: tinyscale
-description: Add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
+description: Check API compatibility with TinyContract or add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
 ---
 
 # TinyScale
@@ -8,6 +8,10 @@ description: Add small SaaS features to the user's web app with TinyScale and pr
 TinyScale gives the user's app hosted building blocks you can set up end to end:
 create a 72-hour preview project, wire the embed into their code, prove it works
 with a real result, then hand the project to the human to claim on Free.
+
+## Check API changes without a workspace
+
+For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.13.0 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
 
 ## Tools
 
