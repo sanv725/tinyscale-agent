@@ -9,9 +9,21 @@ TinyScale gives the user's app hosted building blocks you can set up end to end:
 create a 72-hour preview project, wire the embed into their code, prove it works
 with a real result, then hand the project to the human to claim on Free.
 
+## Validate CSV locally with TinyImport
+
+Run `npx -y tinyscale@0.14.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+
+```json
+{"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
+```
+
+The CLI streams local files without a workspace or upload. Use --mapping mapping.json for renamed columns. Exit 0 means valid, 1 means rejected rows and 2 means incomplete. Reports show counts and up to 100 issues without cell values. Local limits are 100 columns, 64 KiB per field and 256 KiB per record and encoded output row. Hosted quotas are separate.
+
+For synthetic inline data call the local MCP tool `tinyimport_check` with version `tinyimport.check.v1`, a csv string (up to 256 KiB and 1,000 rows), the schema object and optional mapping. Use the CLI for private data.
+
 ## Check API changes without a workspace
 
-For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.13.0 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
+For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.14.0 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
 
 ## Tools
 

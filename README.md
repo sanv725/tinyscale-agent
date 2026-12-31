@@ -1,9 +1,21 @@
 # TinyScale
 
+## Validate CSV locally with TinyImport
+
+Run `npx -y tinyscale@0.14.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+
+```json
+{"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
+```
+
+The CLI streams local files without a workspace or upload. Use --mapping mapping.json for renamed columns. Exit 0 means valid, 1 means rejected rows and 2 means incomplete. Reports show counts and up to 100 issues without cell values. Local limits are 100 columns, 64 KiB per field and 256 KiB per record and encoded output row. Hosted quotas are separate.
+
+For synthetic inline data call the local MCP tool `tinyimport_check` with version `tinyimport.check.v1`, a csv string (up to 256 KiB and 1,000 rows), the schema object and optional mapping. Use the CLI for private data.
+
 ## Check for breaking API changes locally
 
 ~~~sh
-npx -y tinyscale@0.13.0 contract check --before old.json --after new.json
+npx -y tinyscale@0.14.0 contract check --before old.json --after new.json
 ~~~
 
 TinyContract checks JSON Schema objects and a subset of OpenAPI 3.1 JSON. For standalone responses add `--direction response`. Exit 0 means compatible within the supported rules, 1 means breaking and 2 means unknown or invalid. Inspect the first change and its synthetic example. Never approve an unknown result automatically.
@@ -13,7 +25,7 @@ Use the local MCP tool `tinycontract_check` with version `tinycontract.v1` and t
 ## Compare two exports locally
 
 ~~~sh
-npx -y tinyscale@0.13.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.14.0 diff compare before.csv after.csv --key id
 ~~~
 
 TinyDiff compares by unique key without uploading files. Exit 1 means differences. Use local MCP tool `tinydiff_compare` for small examples. Read the [TinyDiff guide](https://api.tinyscale.io/tinydiff.md) before using hosted comparisons.
@@ -23,9 +35,9 @@ TinyDiff compares by unique key without uploading files. Exit 1 means difference
 With Node.js 20 or later, run one of these commands in a fresh folder.
 
 ~~~sh
-npx -y tinyscale@0.13.0 try waitlist
-npx -y tinyscale@0.13.0 try import
-npx -y tinyscale@0.13.0 csv validate ./customers.csv
+npx -y tinyscale@0.14.0 try waitlist
+npx -y tinyscale@0.14.0 try import
+npx -y tinyscale@0.14.0 csv validate ./customers.csv
 ~~~
 
 The waitlist command creates a private 72-hour preview. Look for `verified: true`,

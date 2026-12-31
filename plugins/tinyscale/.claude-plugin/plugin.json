@@ -1,6 +1,6 @@
 {
   "name": "tinyscale",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
   "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "homepage": "https://tinyscale.io",
