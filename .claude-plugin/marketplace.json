@@ -6,7 +6,7 @@
     {
       "name": "tinyscale",
       "source": "./plugins/tinyscale",
-      "description": "Verify a waitlist signup or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports."
+      "description": "Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports."
     }
   ]
 }

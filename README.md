@@ -1,13 +1,21 @@
 # TinyScale
 
+## Compare two exports locally
+
+~~~sh
+npx -y tinyscale@0.12.0 diff compare before.csv after.csv --key id
+~~~
+
+TinyDiff compares by unique key without uploading files. Exit 1 means differences. Use local MCP tool `tinydiff_compare` for small examples. Read the [TinyDiff guide](https://api.tinyscale.io/tinydiff.md) before using hosted comparisons.
+
 ## Try a real result without signing in
 
 With Node.js 20 or later, run one of these commands in a fresh folder.
 
 ~~~sh
-npx -y tinyscale@0.11.0 try waitlist
-npx -y tinyscale@0.11.0 try import
-npx -y tinyscale@0.11.0 csv validate ./customers.csv
+npx -y tinyscale@0.12.0 try waitlist
+npx -y tinyscale@0.12.0 try import
+npx -y tinyscale@0.12.0 csv validate ./customers.csv
 ~~~
 
 The waitlist command creates a private 72-hour preview. Look for `verified: true`,

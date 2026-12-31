@@ -40,6 +40,7 @@ sample. Do not claim, publish or open a browser for a sample.
    - Changelog: https://api.tinyscale.io/tinychangelog.md
    - Feedback and Check: https://api.tinyscale.io/agent.md
    - Onboarding checklist: https://api.tinyscale.io/tinyactivate.md
+   - CSV or JSON comparison using TinyDiff (prefer local, ask before uploading files) https://api.tinyscale.io/tinydiff.md
    - CSV import: https://api.tinyscale.io/tinyimport.md
    - Walkthrough: https://api.tinyscale.io/tinydemo.md
    - AI visibility: https://api.tinyscale.io/tinycite.md
