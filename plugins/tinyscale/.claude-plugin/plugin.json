@@ -1,7 +1,7 @@
 {
   "name": "tinyscale",
-  "version": "0.14.0",
-  "description": "Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
+  "version": "0.15.0",
+  "description": "Mask text with TinyRedact. Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
   "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "homepage": "https://tinyscale.io",
   "repository": "https://github.com/sanv725/tinyscale-agent",

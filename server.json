@@ -2,15 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sanv725/tinyscale-agent",
   "title": "TinyScale",
-  "description": "Validate CSV locally with TinyImport, check API compatibility, compare exports and test deploys.",
+  "description": "Mask sensitive text with TinyRedact, validate CSV, compare exports and check API compatibility.",
   "websiteUrl": "https://tinyscale.io",
   "repository": { "url": "https://github.com/sanv725/tinyscale-agent", "source": "github" },
-  "version": "0.14.0",
+  "version": "0.15.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tinyscale",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }

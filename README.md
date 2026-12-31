@@ -1,8 +1,28 @@
 # TinyScale
 
+## Mask sensitive text locally with TinyRedact
+
+Use Node.js 20 or later. No workspace or payment is required. For private files run this command locally, without putting file contents into chat.
+
+```sh
+npx -y tinyscale@0.15.0 redact support.txt --out review.txt
+```
+
+The CLI reads one regular UTF-8 file up to 256 KiB. It creates a new owner-only file, refuses overwrites and prints counts without the text. Exit 0 means processing finished. Exit 2 means the operation failed. Discard incomplete output. **Review the copy before sharing it.** A count of zero does not guarantee the absence of sensitive data.
+
+Rules cover common email addresses, international and formatted North American phone numbers, IP addresses, HTTP credentials, cookie headers, common token formats, URL credentials, selected signed URL parameters and PEM private-key blocks. This is plain-text masking. Check structured formats separately. Encoded values, unusual syntax, full names and postal addresses may remain.
+
+For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.15.0 mcp` and call `tinyredact_preview` with the following arguments.
+
+```json
+{"version":"tinyredact.v1","text":"Ticket 4 from demo@example.invalid"}
+```
+
+Expect one replacement and `Ticket 4 from [REDACTED]`. The model sees all input and unmatched output. Never pass real credentials or customer data to the model. No hosted redaction endpoint is available.
+
 ## Validate CSV locally with TinyImport
 
-Run `npx -y tinyscale@0.14.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+Run `npx -y tinyscale@0.15.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
 
 ```json
 {"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
@@ -15,7 +35,7 @@ For synthetic inline data call the local MCP tool `tinyimport_check` with versio
 ## Check for breaking API changes locally
 
 ~~~sh
-npx -y tinyscale@0.14.0 contract check --before old.json --after new.json
+npx -y tinyscale@0.15.0 contract check --before old.json --after new.json
 ~~~
 
 TinyContract checks JSON Schema objects and a subset of OpenAPI 3.1 JSON. For standalone responses add `--direction response`. Exit 0 means compatible within the supported rules, 1 means breaking and 2 means unknown or invalid. Inspect the first change and its synthetic example. Never approve an unknown result automatically.
@@ -25,7 +45,7 @@ Use the local MCP tool `tinycontract_check` with version `tinycontract.v1` and t
 ## Compare two exports locally
 
 ~~~sh
-npx -y tinyscale@0.14.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.15.0 diff compare before.csv after.csv --key id
 ~~~
 
 TinyDiff compares by unique key without uploading files. Exit 1 means differences. Use local MCP tool `tinydiff_compare` for small examples. Read the [TinyDiff guide](https://api.tinyscale.io/tinydiff.md) before using hosted comparisons.
@@ -35,9 +55,9 @@ TinyDiff compares by unique key without uploading files. Exit 1 means difference
 With Node.js 20 or later, run one of these commands in a fresh folder.
 
 ~~~sh
-npx -y tinyscale@0.14.0 try waitlist
-npx -y tinyscale@0.14.0 try import
-npx -y tinyscale@0.14.0 csv validate ./customers.csv
+npx -y tinyscale@0.15.0 try waitlist
+npx -y tinyscale@0.15.0 try import
+npx -y tinyscale@0.15.0 csv validate ./customers.csv
 ~~~
 
 The waitlist command creates a private 72-hour preview. Look for `verified: true`,
@@ -118,6 +138,7 @@ Each product has an exact agent guide:
 [waitlist](https://api.tinyscale.io/tinywaitlist.md) ·
 [changelog](https://api.tinyscale.io/tinychangelog.md) ·
 [activate](https://api.tinyscale.io/tinyactivate.md) ·
+[redact](https://api.tinyscale.io/tinyredact.md) ·
 [import](https://api.tinyscale.io/tinyimport.md) ·
 [demo](https://api.tinyscale.io/tinydemo.md) ·
 [cite](https://api.tinyscale.io/tinycite.md)
