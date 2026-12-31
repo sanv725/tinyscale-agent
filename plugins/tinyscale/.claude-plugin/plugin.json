@@ -1,10 +1,10 @@
 {
   "name": "tinyscale",
-  "version": "0.15.0",
-  "description": "Mask text with TinyRedact. Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
+  "version": "0.16.1",
+  "description": "Summarize logs with TinyLogs. Mask text with TinyRedact. Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports.",
   "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "homepage": "https://tinyscale.io",
   "repository": "https://github.com/sanv725/tinyscale-agent",
   "license": "MIT",
-  "keywords": ["saas", "waitlist", "feedback", "changelog", "onboarding", "csv-import", "smoke-test", "product-demo", "ai-visibility", "mcp"]
+  "keywords": ["tinylogs", "ndjson", "saas", "waitlist", "feedback", "changelog", "onboarding", "csv-import", "smoke-test", "product-demo", "ai-visibility", "mcp"]
 }

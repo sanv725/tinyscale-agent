@@ -1,18 +1,49 @@
 # TinyScale
 
+## Summarize logs locally with TinyLogs
+
+Run on Node.js 20 or later. Keep private files on the machine that holds them. No workspace, upload or payment is required. After installation the CLI runs offline.
+
+```sh
+npx -y tinyscale@0.16.1 logs events.ndjson
+npx -y tinyscale@0.16.1 logs events.ndjson.gz --only failures
+```
+
+Use UTF-8 NDJSON with one JSON object per line. The CLI streams gzip for .gz and .gzip files. Use `--only retries` to isolate retries. Try these two synthetic lines. Expect two counted events, one failure, one retry and one unique job.
+
+```jsonl
+{"level":"error","jobId":"sample","attempts":1,"status":503}
+{"level":"info","jobId":"sample","attempts":2,"status":200}
+```
+
+For synthetic or public samples only, run `npx -y tinyscale@0.16.1 mcp` and call local stdio tool `tinylogs_summarize`. The model can see inline input. Use a string of at most 256 KiB and omit file paths.
+
+```json
+{"version":"tinylogs.v1","ndjson":"{\"status\":503,\"attempts\":2}","only":"retries"}
+```
+
+Include at least one of `event`, `level`, `outcome` (nonblank strings) or integer HTTP `status` from 100 to 599. Optional fields are `jobId` and `channel` (nonblank strings), positive integer `attempts` up to 4294967295 and boolean `retry` and `crawler`. Recognized strings are limited to 128 UTF-16 units. Other fields are ignored.
+
+- Failures include HTTP 400–599, error or fatal levels, TinyScale queue failures and outcomes failed, error, limited, denied, conflict, unavailable or rejected. A failed attempt can later succeed.
+- Retries include attempts above one, an explicit retry flag or outcomes retry and replayed. `failedRetries` counts the overlap. Repeated job IDs alone never imply retries.
+- Totals cover counted events after filtering. `uniqueJobs` counts distinct jobId strings across the input selection and becomes null above 100,000 distinct IDs. Use IDs unique within the file. Channel and crawler labels are unverified hints. They cannot establish external adoption.
+- Check `lines = counted + rejected + filtered`. Blank, malformed or oversized lines (over 64 KiB excluding LF or CRLF) count as rejected. Exit 0 means all rows parsed, 1 returns a report with rejections, 2 means the run failed without a report. Maximum 4,294,967,295 lines. Only fixed aggregate counters and labels are returned.
+
+[Read the TinyLogs guide](https://api.tinyscale.io/tinylogs.md)
+
 ## Mask sensitive text locally with TinyRedact
 
 Use Node.js 20 or later. No workspace or payment is required. For private files run this command locally, without putting file contents into chat.
 
 ```sh
-npx -y tinyscale@0.15.0 redact support.txt --out review.txt
+npx -y tinyscale@0.16.1 redact support.txt --out review.txt
 ```
 
 The CLI reads one regular UTF-8 file up to 256 KiB. It creates a new owner-only file, refuses overwrites and prints counts without the text. Exit 0 means processing finished. Exit 2 means the operation failed. Discard incomplete output. **Review the copy before sharing it.** A count of zero does not guarantee the absence of sensitive data.
 
 Rules cover common email addresses, international and formatted North American phone numbers, IP addresses, HTTP credentials, cookie headers, common token formats, URL credentials, selected signed URL parameters and PEM private-key blocks. This is plain-text masking. Check structured formats separately. Encoded values, unusual syntax, full names and postal addresses may remain.
 
-For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.15.0 mcp` and call `tinyredact_preview` with the following arguments.
+For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.16.1 mcp` and call `tinyredact_preview` with the following arguments.
 
 ```json
 {"version":"tinyredact.v1","text":"Ticket 4 from demo@example.invalid"}
@@ -22,7 +53,7 @@ Expect one replacement and `Ticket 4 from [REDACTED]`. The model sees all input 
 
 ## Validate CSV locally with TinyImport
 
-Run `npx -y tinyscale@0.15.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+Run `npx -y tinyscale@0.16.1 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
 
 ```json
 {"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
@@ -35,7 +66,7 @@ For synthetic inline data call the local MCP tool `tinyimport_check` with versio
 ## Check for breaking API changes locally
 
 ~~~sh
-npx -y tinyscale@0.15.0 contract check --before old.json --after new.json
+npx -y tinyscale@0.16.1 contract check --before old.json --after new.json
 ~~~
 
 TinyContract checks JSON Schema objects and a subset of OpenAPI 3.1 JSON. For standalone responses add `--direction response`. Exit 0 means compatible within the supported rules, 1 means breaking and 2 means unknown or invalid. Inspect the first change and its synthetic example. Never approve an unknown result automatically.
@@ -45,7 +76,7 @@ Use the local MCP tool `tinycontract_check` with version `tinycontract.v1` and t
 ## Compare two exports locally
 
 ~~~sh
-npx -y tinyscale@0.15.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.16.1 diff compare before.csv after.csv --key id
 ~~~
 
 TinyDiff compares by unique key without uploading files. Exit 1 means differences. Use local MCP tool `tinydiff_compare` for small examples. Read the [TinyDiff guide](https://api.tinyscale.io/tinydiff.md) before using hosted comparisons.
@@ -55,9 +86,9 @@ TinyDiff compares by unique key without uploading files. Exit 1 means difference
 With Node.js 20 or later, run one of these commands in a fresh folder.
 
 ~~~sh
-npx -y tinyscale@0.15.0 try waitlist
-npx -y tinyscale@0.15.0 try import
-npx -y tinyscale@0.15.0 csv validate ./customers.csv
+npx -y tinyscale@0.16.1 try waitlist
+npx -y tinyscale@0.16.1 try import
+npx -y tinyscale@0.16.1 csv validate ./customers.csv
 ~~~
 
 The waitlist command creates a private 72-hour preview. Look for `verified: true`,

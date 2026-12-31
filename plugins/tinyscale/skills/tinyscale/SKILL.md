@@ -1,6 +1,6 @@
 ---
 name: tinyscale
-description: Mask sensitive text offline with TinyRedact, check API compatibility with TinyContract or add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
+description: Summarize NDJSON logs with TinyLogs, mask sensitive text offline with TinyRedact, check API compatibility with TinyContract or add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
 ---
 
 # TinyScale
@@ -9,19 +9,50 @@ TinyScale gives the user's app hosted building blocks you can set up end to end:
 create a 72-hour preview project, wire the embed into their code, prove it works
 with a real result, then hand the project to the human to claim on Free.
 
+## Summarize logs locally with TinyLogs
+
+Run on Node.js 20 or later. Keep private files on the machine that holds them. No workspace, upload or payment is required. After installation the CLI runs offline.
+
+```sh
+npx -y tinyscale@0.16.1 logs events.ndjson
+npx -y tinyscale@0.16.1 logs events.ndjson.gz --only failures
+```
+
+Use UTF-8 NDJSON with one JSON object per line. The CLI streams gzip for .gz and .gzip files. Use `--only retries` to isolate retries. Try these two synthetic lines. Expect two counted events, one failure, one retry and one unique job.
+
+```jsonl
+{"level":"error","jobId":"sample","attempts":1,"status":503}
+{"level":"info","jobId":"sample","attempts":2,"status":200}
+```
+
+For synthetic or public samples only, run `npx -y tinyscale@0.16.1 mcp` and call local stdio tool `tinylogs_summarize`. The model can see inline input. Use a string of at most 256 KiB and omit file paths.
+
+```json
+{"version":"tinylogs.v1","ndjson":"{\"status\":503,\"attempts\":2}","only":"retries"}
+```
+
+Include at least one of `event`, `level`, `outcome` (nonblank strings) or integer HTTP `status` from 100 to 599. Optional fields are `jobId` and `channel` (nonblank strings), positive integer `attempts` up to 4294967295 and boolean `retry` and `crawler`. Recognized strings are limited to 128 UTF-16 units. Other fields are ignored.
+
+- Failures include HTTP 400–599, error or fatal levels, TinyScale queue failures and outcomes failed, error, limited, denied, conflict, unavailable or rejected. A failed attempt can later succeed.
+- Retries include attempts above one, an explicit retry flag or outcomes retry and replayed. `failedRetries` counts the overlap. Repeated job IDs alone never imply retries.
+- Totals cover counted events after filtering. `uniqueJobs` counts distinct jobId strings across the input selection and becomes null above 100,000 distinct IDs. Use IDs unique within the file. Channel and crawler labels are unverified hints. They cannot establish external adoption.
+- Check `lines = counted + rejected + filtered`. Blank, malformed or oversized lines (over 64 KiB excluding LF or CRLF) count as rejected. Exit 0 means all rows parsed, 1 returns a report with rejections, 2 means the run failed without a report. Maximum 4,294,967,295 lines. Only fixed aggregate counters and labels are returned.
+
+[Read the TinyLogs guide](https://api.tinyscale.io/tinylogs.md)
+
 ## Mask sensitive text locally with TinyRedact
 
 Use Node.js 20 or later. No workspace or payment is required. For private files run this command locally, without putting file contents into chat.
 
 ```sh
-npx -y tinyscale@0.15.0 redact support.txt --out review.txt
+npx -y tinyscale@0.16.1 redact support.txt --out review.txt
 ```
 
 The CLI reads one regular UTF-8 file up to 256 KiB. It creates a new owner-only file, refuses overwrites and prints counts without the text. Exit 0 means processing finished. Exit 2 means the operation failed. Discard incomplete output. **Review the copy before sharing it.** A count of zero does not guarantee the absence of sensitive data.
 
 Rules cover common email addresses, international and formatted North American phone numbers, IP addresses, HTTP credentials, cookie headers, common token formats, URL credentials, selected signed URL parameters and PEM private-key blocks. This is plain-text masking. Check structured formats separately. Encoded values, unusual syntax, full names and postal addresses may remain.
 
-For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.15.0 mcp` and call `tinyredact_preview` with the following arguments.
+For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.16.1 mcp` and call `tinyredact_preview` with the following arguments.
 
 ```json
 {"version":"tinyredact.v1","text":"Ticket 4 from demo@example.invalid"}
@@ -31,7 +62,7 @@ Expect one replacement and `Ticket 4 from [REDACTED]`. The model sees all input 
 
 ## Validate CSV locally with TinyImport
 
-Run `npx -y tinyscale@0.15.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+Run `npx -y tinyscale@0.16.1 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
 
 ```json
 {"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
@@ -43,7 +74,7 @@ For synthetic inline data call the local MCP tool `tinyimport_check` with versio
 
 ## Check API changes without a workspace
 
-For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.15.0 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
+For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.16.1 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
 
 ## Tools
 
