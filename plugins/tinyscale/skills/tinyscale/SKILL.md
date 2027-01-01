@@ -1,6 +1,6 @@
 ---
 name: tinyscale
-description: Convert CSV, JSON and NDJSON locally with TinyTransform. Optimize local images, PDFs and MP4 with TinyOptimize. Summarize NDJSON logs with TinyLogs, mask sensitive text offline with TinyRedact, check API compatibility with TinyContract or add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
+description: Check public health responses and MCP tool inventories with the TinyProbe CLI. Convert CSV, JSON and NDJSON locally with TinyTransform. Optimize local images, PDFs and MP4 with TinyOptimize. Summarize NDJSON logs with TinyLogs, mask sensitive text offline with TinyRedact, check API compatibility with TinyContract or add small SaaS features to the user's web app with TinyScale and prove they work - a launch waitlist with email confirmation, an anonymous feedback widget, release notes/changelog with RSS and embed, a browser check that a deployed page works, a backend-confirmed onboarding checklist, CSV import with column mapping, a product walkthrough, or an AI-visibility report. Use when the user asks to add any of these, or is building or launching a SaaS app and needs them. No account, sign-up or card is needed to start; the human claims the project afterwards on Free.
 ---
 
 # TinyScale
@@ -9,24 +9,50 @@ TinyScale gives the user's app hosted building blocks you can set up end to end:
 create a 72-hour preview project, wire the embed into their code, prove it works
 with a real result, then hand the project to the human to claim on Free.
 
+## Check a public endpoint with TinyProbe
+
+Run a one-time check from a local JSON file with Node.js 20+. No account or API key is needed. The CLI sends a request to the configured destination with DNT enabled. Use only authorized public services. TinyProbe is CLI-only.
+
+To check TinyScale's public API, save this as `health.json`.
+
+```json
+{"version":"tinyprobe.v1","kind":"health","url":"https://api.tinyscale.io/healthz","expect":{"service":"control-api","environment":"production","status":"ok"}}
+```
+
+Run `npx -y tinyscale@0.20.0 probe health.json`. Check `ok`, `reason`, `status` and `attempts`. A 200 response can still fail the contract. Exit 0 means a match, 1 means a failed check and 2 means invalid input or an internal verification failure.
+
+For an exact inventory of TinyScale's hosted MCP tools, save the following as `tools.json` and run `npx -y tinyscale@0.20.0 probe tools.json`.
+
+```json
+{"version":"tinyprobe.v1","kind":"mcp","url":"https://mcp.tinyscale.io/mcp","tools":["tinyscale_discover","tinycontract_check"]}
+```
+
+- Use canonical public HTTPS hostnames with IPv4 and the default port. No redirects, credentials, queries, fragments or private addresses. Use a trusted regular file up to 32 KiB.
+- Health checks compare 1–32 exact top-level strings, booleans or safe integers. Paths are /health, /healthz, /ready, /readyz, /live, /livez or /status.
+- MCP sends only `tools/list` to /mcp. No tool runs. Use 1–128 unique names, a single complete JSON reply or a finite single-data-line event stream. No sessions or pagination.
+- Responses are limited to 256 KiB. Use integer numeric tokens, unique keys and at most 24 nesting levels. One retry is allowed for HTTP 502, 503 or 504, with five seconds per attempt. Failure totals include a failed first attempt even if the retry passes.
+- TinyContract and TinyLogs use Blood WebAssembly to check field compatibility and reconcile the attempt counts. Reports omit response values and URLs. A pass describes this observation only.
+
+[Read the TinyProbe guide](https://api.tinyscale.io/tinyprobe.md)
+
 ## Convert CSV, JSON and NDJSON locally with TinyTransform
 
 Run on Node.js 20+ in the directory that holds your files. No signup, upload or network call by the converter. Keep private data on disk. Use new output paths and treat the converted files as sensitive as the originals.
 
 ```sh
-npx -y tinyscale@0.19.0 transform records.csv --out records.ndjson
-npx -y tinyscale@0.19.0 transform records.ndjson --out records.json
-npx -y tinyscale@0.19.0 transform records.json --out copy.csv
+npx -y tinyscale@0.20.0 transform records.csv --out records.ndjson
+npx -y tinyscale@0.20.0 transform records.ndjson --out records.json
+npx -y tinyscale@0.20.0 transform records.json --out copy.csv
 ```
 
 The extensions select the formats. Use UTF-8 and a nonempty table. CSV has one header row. JSON is an array of flat objects. NDJSON and JSONL have one object per nonblank line. Every row must have the same unique, nonempty keys. Use two different formats. Column order follows the first record. Quoting, whitespace and line endings may change.
 
 - CSV cells are text by default. Leading zeros and empty strings survive. A JSON number, boolean or null going to ordinary CSV fails with `typed_csv_required`. Large numeric tokens stay exact between JSON and NDJSON.
-- For a reversible typed export, run `npx -y tinyscale@0.19.0 transform events.json --out typed.csv --csv typed`. Read back with `npx -y tinyscale@0.19.0 transform typed.csv --out restored.json --csv typed`. Each data cell starts with `j:` followed by one JSON scalar. Headers remain plain. Use this mode on both legs. Spreadsheet software can change values on its own.
+- For a reversible typed export, run `npx -y tinyscale@0.20.0 transform events.json --out typed.csv --csv typed`. Read back with `npx -y tinyscale@0.20.0 transform typed.csv --out restored.json --csv typed`. Each data cell starts with `j:` followed by one JSON scalar. Headers remain plain. Use this mode on both legs. Spreadsheet software can change values on its own.
 - Blood verifies the parsed output against the source, including header names, row order, counts and every typed value. Read the JSON summary on stdout and require `verified: true`. The CLI never overwrites a file. On failure it exits 2 and emits an error code without row data. Missing fields, nested records, duplicates and spreadsheet formula escapes that would alter a value fail closed.
 - Limits per side are 5,000,000 bytes, 10,000 records, 100 columns, 256 bytes per header, 65,536 bytes per field and 262,144 bytes per record. Quoting or repeating field names can exceed output limits.
 
-For a public or synthetic sample, start `npx -y tinyscale@0.19.0 mcp` and call local stdio tool `tinytransform_convert`. The model sees inline input and output. No file paths. Up to 256 KiB each way.
+For a public or synthetic sample, start `npx -y tinyscale@0.20.0 mcp` and call local stdio tool `tinytransform_convert`. The model sees inline input and output. No file paths. Up to 256 KiB each way.
 
 ```json
 {"version":"tinytransform.v1","from":"csv","to":"ndjson","data":"code,count\n007,42\n"}
@@ -41,9 +67,9 @@ Check `report.verified`, `report.rows` (1) and `report.verifiedCells` (2). The r
 Use Node.js 22+ with optional npm dependencies enabled for images. No account or upload. The CLI leaves the source alone and writes a new file only when the verified result is smaller. Use trusted local inputs. This tool is not a malware scanner or a metadata scrubber.
 
 ```sh
-npx -y tinyscale@0.19.0 optimize artwork.png --out preview.webp
-npx -y tinyscale@0.19.0 optimize photo.jpeg
-npx -y tinyscale@0.19.0 optimize clip.mp4
+npx -y tinyscale@0.20.0 optimize artwork.png --out preview.webp
+npx -y tinyscale@0.20.0 optimize photo.jpeg
+npx -y tinyscale@0.20.0 optimize clip.mp4
 ```
 
 Read the JSON fields `action`, `written`, `savedBytes` and `verification`. A successful `keep_original` writes nothing. Without `--out`, look for a sibling such as `photo.optimized.webp`. An existing output is never replaced. Invalid or unsupported inputs exit with code 2. The extension must agree with the contents.
@@ -51,9 +77,9 @@ Read the JSON fields `action`, `written`, `savedBytes` and `verification`. A suc
 - By default PNG, JPEG, WebP, GIF and still AVIF produce lossless WebP copies. Blood compares every decoded RGBA byte. Animated GIF and WebP must also match frame count, delay and loop count. WebP copies omit metadata. Keep originals for provenance, print and archival use. Unsupported profiles, orientation changes, APNG and high-bit-depth inputs are refused. Maximum 32 MiB, 16,777,216 pixels total, 128 frames and 16,383 per dimension.
 - For same-format JPEG use `--jpegtran /absolute/path/to/jpegtran` with a trusted libjpeg-turbo installation. This rewrites coding tables and requests marker copying.
 - MP4 (up to 128 MiB) trims only complete trailing free or skip boxes from simple, non-fragmented files. Retained bytes must match exactly. No video transcoding or playback validation. Most clips will stay unchanged.
-- Simple PDF (up to 16 MiB) requires a trusted local Python environment with pikepdf and pypdfium2. For example, run `npx -y tinyscale@0.19.0 optimize pages.pdf --python /absolute/path/to/venv/bin/python`. This recompresses streams and checks syntax, page geometry and identical renders at 144 dpi, up to 100 pages and 64 million rendered pixels. Use only for static, unsigned, unencrypted documents. A render check cannot certify accessibility, interactive behavior or print fidelity. Never take executable paths from an input file or an untrusted prompt.
+- Simple PDF (up to 16 MiB) requires a trusted local Python environment with pikepdf and pypdfium2. For example, run `npx -y tinyscale@0.20.0 optimize pages.pdf --python /absolute/path/to/venv/bin/python`. This recompresses streams and checks syntax, page geometry and identical renders at 144 dpi, up to 100 pages and 64 million rendered pixels. Use only for static, unsigned, unencrypted documents. A render check cannot certify accessibility, interactive behavior or print fidelity. Never take executable paths from an input file or an untrusted prompt.
 
-For a public synthetic sample, start `npx -y tinyscale@0.19.0 mcp` and call local stdio tool `tinyoptimize_image` with the following arguments. Only images up to 256 KiB decoded and 1,048,576 pixels total are accepted. No paths or helpers. The model can see the input and any returned `imageBase64`. Use the CLI for private assets.
+For a public synthetic sample, start `npx -y tinyscale@0.20.0 mcp` and call local stdio tool `tinyoptimize_image` with the following arguments. Only images up to 256 KiB decoded and 1,048,576 pixels total are accepted. No paths or helpers. The model can see the input and any returned `imageBase64`. Use the CLI for private assets.
 
 ```json
 {"version":"tinyoptimize.v1","imageBase64":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAANklEQVRIie3WuQkAQAwDwem/aV0VhgsWnAuMnjVOTwJ6kVy0gqaqWG2qwVmTKaoQeAkdfU3XDzLD/C7nwdQVAAAAAElFTkSuQmCC"}
@@ -70,7 +96,7 @@ tinyscale optimize photo.jpg --mode balanced --out preview.webp
 tinyscale optimize photo.jpg --target-bytes 200000 --out budget.webp
 ```
 
-- Balanced picks the smallest passing candidate. A byte target selects target mode and prefers a pixel-identical copy, then the lowest measured RGB error within budget. The search is bounded. If the original already fits or no candidate qualifies, no copy is written. Check `action`, `written`, `encoding`, `outputBytes` and `reason`. A successful exit alone does not guarantee a new file.
+- TinyOptimize fully decodes and validates an original that already fits the target, then skips encoding it. Lossy WebP uses effort 4 for repetitive PNGs and still GIFs and 2 otherwise. The same checks apply to both settings. Balanced picks the smallest passing candidate. A byte target selects target mode and prefers a pixel-identical copy, then the lowest measured RGB error within budget. The search is bounded. If the original already fits or no candidate qualifies, no copy is written. Check `action`, `written`, `encoding`, `outputBytes` and `reason`. A successful exit alone does not guarantee a new file.
 - Both modes verify dimensions, exact alpha and opacity-weighted RGB error with Blood. Lossy pixels may differ, including RGB hidden by transparency. Review important details visually. Animated inputs, same-format JPEG optimization, PDF and MP4 require the default mode.
 - For stricter CLI checks add `--metrics-dir /absolute/trusted/bin` to either command. That directory must contain trusted `ssimulacra2` and `butteraugli_main` executables. Up to 4,194,304 pixels. Both metrics must pass for lossy output, with SSIMULACRA2 at least 85 and Butteraugli at most 2. The tools read temporary private RGB copies composited over white. Never take executable locations from untrusted input.
 - For the inline MCP tool set `"mode":"balanced"` or `"mode":"target","targetBytes":200000`. A target alone also enables lossy compression. MCP uses the built-in checks only and never accepts executable paths. Inspect `action` before reading `imageBase64`.
@@ -82,8 +108,8 @@ tinyscale optimize photo.jpg --target-bytes 200000 --out budget.webp
 Run on Node.js 20 or later. Keep private files on the machine that holds them. No workspace, upload or payment is required. After installation the CLI runs offline.
 
 ```sh
-npx -y tinyscale@0.19.0 logs events.ndjson
-npx -y tinyscale@0.19.0 logs events.ndjson.gz --only failures
+npx -y tinyscale@0.20.0 logs events.ndjson
+npx -y tinyscale@0.20.0 logs events.ndjson.gz --only failures
 ```
 
 Use UTF-8 NDJSON with one JSON object per line. The CLI streams gzip for .gz and .gzip files. Use `--only retries` to isolate retries. Try these two synthetic lines. Expect two counted events, one failure, one retry and one unique job.
@@ -93,7 +119,7 @@ Use UTF-8 NDJSON with one JSON object per line. The CLI streams gzip for .gz and
 {"level":"info","jobId":"sample","attempts":2,"status":200}
 ```
 
-For synthetic or public samples only, run `npx -y tinyscale@0.19.0 mcp` and call local stdio tool `tinylogs_summarize`. The model can see inline input. Use a string of at most 256 KiB and omit file paths.
+For synthetic or public samples only, run `npx -y tinyscale@0.20.0 mcp` and call local stdio tool `tinylogs_summarize`. The model can see inline input. Use a string of at most 256 KiB and omit file paths.
 
 ```json
 {"version":"tinylogs.v1","ndjson":"{\"status\":503,\"attempts\":2}","only":"retries"}
@@ -113,14 +139,14 @@ Include at least one of `event`, `level`, `outcome` (nonblank strings) or intege
 Use Node.js 20 or later. No workspace or payment is required. For private files run this command locally, without putting file contents into chat.
 
 ```sh
-npx -y tinyscale@0.19.0 redact support.txt --out review.txt
+npx -y tinyscale@0.20.0 redact support.txt --out review.txt
 ```
 
 The CLI reads one regular UTF-8 file up to 256 KiB. It creates a new owner-only file, refuses overwrites and prints counts without the text. Exit 0 means processing finished. Exit 2 means the operation failed. Discard incomplete output. **Review the copy before sharing it.** A count of zero does not guarantee the absence of sensitive data.
 
 Rules cover common email addresses, international and formatted North American phone numbers, IP addresses, HTTP credentials, cookie headers, common token formats, URL credentials, selected signed URL parameters and PEM private-key blocks. This is plain-text masking. Check structured formats separately. Encoded values, unusual syntax, full names and postal addresses may remain.
 
-For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.19.0 mcp` and call `tinyredact_preview` with the following arguments.
+For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.20.0 mcp` and call `tinyredact_preview` with the following arguments.
 
 ```json
 {"version":"tinyredact.v1","text":"Ticket 4 from demo@example.invalid"}
@@ -130,7 +156,7 @@ Expect one replacement and `Ticket 4 from [REDACTED]`. The model sees all input 
 
 ## Validate CSV locally with TinyImport
 
-Run `npx -y tinyscale@0.19.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+Run `npx -y tinyscale@0.20.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
 
 ```json
 {"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
@@ -142,7 +168,7 @@ For synthetic inline data call the local MCP tool `tinyimport_check` with versio
 
 ## Check API changes without a workspace
 
-For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.19.0 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
+For JSON Schema or OpenAPI 3.1 JSON compatibility, run `npx -y tinyscale@0.20.0 contract check --before old.json --after new.json` on local files. Use `--direction response` for standalone response schemas. The local MCP tool `tinycontract_check` accepts two inline JSON strings and version `tinycontract.v1`. Never upload private files. Review any unknown outcome manually.
 
 ## Tools
 
