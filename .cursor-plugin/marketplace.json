@@ -1,0 +1,13 @@
+{
+  "name": "tinyscale",
+  "owner": {
+    "name": "TinyScale"
+  },
+  "plugins": [
+    {
+      "name": "tinyscale",
+      "source": "./plugins/tinyscale",
+      "description": "Compare CSV files by ID, validate imports and detect breaking OpenAPI request changes locally."
+    }
+  ]
+}

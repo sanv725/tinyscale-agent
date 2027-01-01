@@ -16,7 +16,7 @@ tinyscale transform records.csv --out records.ndjson
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.22.0 transform records.csv --out records.ndjson
+npx -y tinyscale@0.23.0 transform records.csv --out records.ndjson
 ```
 
 Choose a fresh output path with the requested extension. Report verified counts. If a conversion would lose types or precision, stop and explain the issue instead of silently coercing values.

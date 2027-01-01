@@ -5,12 +5,12 @@
   "description": "Validate CSV, diff exports, detect OpenAPI breaking changes, redact logs and convert data locally.",
   "websiteUrl": "https://tinyscale.io",
   "repository": { "url": "https://github.com/sanv725/tinyscale-agent", "source": "github" },
-  "version": "0.22.0",
+  "version": "0.23.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tinyscale",
-      "version": "0.22.0",
+      "version": "0.23.0",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }

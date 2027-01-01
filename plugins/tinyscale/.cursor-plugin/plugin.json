@@ -1,0 +1,10 @@
+{
+  "name": "tinyscale",
+  "version": "0.23.0",
+  "description": "Compare CSV files by ID, validate imports and detect breaking OpenAPI request changes locally.",
+  "author": {
+    "name": "TinyScale"
+  },
+  "homepage": "https://tinyscale.io",
+  "skills": "./skills/"
+}

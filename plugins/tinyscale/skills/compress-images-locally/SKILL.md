@@ -16,7 +16,7 @@ tinyscale optimize artwork.png --out preview.webp
 If the CLI or sharp is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.22.0 optimize artwork.png --out preview.webp
+npx -y tinyscale@0.23.0 optimize artwork.png --out preview.webp
 ```
 
 Use a fresh destination. Check action, written, savedBytes and verification. keep_original is normal and produces no output. Require explicit permission for lossy mode.

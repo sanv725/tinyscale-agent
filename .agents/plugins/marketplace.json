@@ -1,0 +1,20 @@
+{
+  "name": "tinyscale",
+  "interface": {
+    "displayName": "TinyScale"
+  },
+  "plugins": [
+    {
+      "name": "tinyscale",
+      "source": {
+        "source": "local",
+        "path": "./plugins/tinyscale"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

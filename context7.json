@@ -1,0 +1,8 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "TinyScale CLI and agent skills",
+  "description": "Compare CSV files by ID, validate imports and detect breaking OpenAPI request changes locally.",
+  "excludeFolders": [
+    ".github"
+  ]
+}

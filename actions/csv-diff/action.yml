@@ -1,0 +1,39 @@
+name: Compare CSV exports by key
+description: Run a local TinyScale check on a Linux runner with Node.js 22 and npm.
+inputs:
+  before:
+    description: Previous file relative to the workspace
+    required: true
+  after:
+    description: New file relative to the workspace
+    required: true
+  key:
+    description: Unique text column
+    default: id
+    required: false
+outputs:
+  result:
+    description: Check result
+    value: ${{ steps.check.outputs.result }}
+  added:
+    description: Check added
+    value: ${{ steps.check.outputs.added }}
+  removed:
+    description: Check removed
+    value: ${{ steps.check.outputs.removed }}
+  modified:
+    description: Check modified
+    value: ${{ steps.check.outputs.modified }}
+  unchanged:
+    description: Check unchanged
+    value: ${{ steps.check.outputs.unchanged }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        BEFORE: ${{ inputs.before }}
+        AFTER: ${{ inputs.after }}
+        CSV_KEY: ${{ inputs.key }}
+      run: node "$GITHUB_ACTION_PATH/../check.mjs" csv
