@@ -16,7 +16,7 @@ tinyscale csv validate input.csv
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.24.3 csv validate input.csv
+npx -y tinyscale@0.25.0 csv validate input.csv
 ```
 
 For field rules, use the same CLI with these arguments.

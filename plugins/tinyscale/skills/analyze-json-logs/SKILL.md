@@ -16,7 +16,7 @@ tinyscale logs events.ndjson.gz --only failures
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.24.3 logs events.ndjson.gz --only failures
+npx -y tinyscale@0.25.0 logs events.ndjson.gz --only failures
 ```
 
 Use `logs events.ndjson` for the full summary. Report aggregate counts and skipped or invalid records. Do not infer unique users from events.

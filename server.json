@@ -2,15 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sanv725/tinyscale-agent",
   "title": "TinyScale",
-  "description": "CSV diff by ID, CSV validation and OpenAPI or JSON Schema breaking changes. Local CLI and MCP.",
+  "description": "CSV diff, validation, payment reconciliation and OpenAPI or JSON Schema breaking changes. Local MCP.",
   "websiteUrl": "https://tinyscale.io",
   "repository": { "url": "https://github.com/sanv725/tinyscale-agent", "source": "github" },
-  "version": "0.24.3",
+  "version": "0.25.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tinyscale",
-      "version": "0.24.3",
+      "version": "0.25.0",
       "transport": { "type": "stdio" },
       "packageArguments": [{ "type": "positional", "value": "mcp" }]
     }

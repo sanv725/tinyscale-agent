@@ -1,0 +1,3 @@
+{"reference":"1","currency":"USD","event":"charge","value":"3.00"}
+{"reference":"001","currency":"USD","event":"charge","value":"10.00"}
+{"reference":"001","currency":"USD","event":"refund","value":"-2.50"}

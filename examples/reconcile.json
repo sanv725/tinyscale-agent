@@ -1,0 +1,7 @@
+{
+  "version": "tinyreconcile.v1",
+  "mode": "grouped",
+  "scale": 2,
+  "left": {"keys":["order","currency"],"entry":"entry","amount":"net"},
+  "right": {"keys":["reference","currency"],"entry":"event","amount":"value"}
+}
