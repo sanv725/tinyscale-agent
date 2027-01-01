@@ -1,12 +1,12 @@
 {
   "name": "tinyscale",
-  "description": "TinyScale: small SaaS building blocks a coding agent can set up, verify and hand to a human.",
+  "description": "Validate CSV, diff exports by ID, detect OpenAPI breaking changes, redact logs and compress images with local MCP tools. Check public API and MCP health with the TinyProbe CLI.",
   "owner": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "plugins": [
     {
       "name": "tinyscale",
       "source": "./plugins/tinyscale",
-      "description": "Compare CSV or JSON locally with TinyDiff. Verify a waitlist or validate CSV with no account. Add feedback, deploy checks, onboarding, release notes, walkthroughs and AI visibility reports."
+      "description": "Validate CSV, diff exports by ID, detect OpenAPI breaking changes, redact logs and compress images with local MCP tools. Check public API and MCP health with the TinyProbe CLI."
     }
   ]
 }
