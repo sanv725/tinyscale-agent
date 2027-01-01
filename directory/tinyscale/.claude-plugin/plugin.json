@@ -1,12 +1,13 @@
 {
   "name": "tinyscale",
-  "version": "0.24.1",
+  "version": "0.24.2",
   "description": "Compare and validate tables, check API changes, summarize logs, preview masking, convert data and recompress PNG samples.",
   "author": {
     "name": "TinyScale",
     "url": "https://tinyscale.io"
   },
   "privacyPolicyUrl": "https://tinyscale.io/privacy",
+  "supportUrl": "https://github.com/sanv725/tinyscale-agent/issues",
   "homepage": "https://tinyscale.io",
   "repository": "https://github.com/sanv725/tinyscale-agent",
   "license": "MIT"
