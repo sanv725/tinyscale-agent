@@ -1,10 +1,10 @@
 {
   "name": "tinyscale",
-  "version": "0.24.2",
-  "description": "Validate CSV, diff exports by ID, detect OpenAPI breaking changes, redact logs and compress images with local MCP tools. Check public API and MCP health with the TinyProbe CLI.",
+  "version": "0.24.3",
+  "description": "Compare CSV files by ID, validate CSV and detect breaking changes in OpenAPI and JSON Schema locally.",
   "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "homepage": "https://tinyscale.io",
   "repository": "https://github.com/sanv725/tinyscale-agent",
   "license": "MIT",
-  "keywords": ["csv", "diff", "validate", "breaking-changes", "tinyredact", "redact", "logs", "health-check", "agent-skills", "tinytransform", "tinyoptimize", "tinylogs", "ndjson", "saas", "waitlist", "feedback", "changelog", "onboarding", "csv-import", "smoke-test", "product-demo", "ai-visibility", "mcp"]
+  "keywords": ["csv-diff", "csv-validation", "openapi-diff", "json-schema-diff", "breaking-changes", "csv", "openapi", "json-schema", "ndjson", "mcp"]
 }

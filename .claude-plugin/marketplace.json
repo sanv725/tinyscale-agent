@@ -1,12 +1,12 @@
 {
   "name": "tinyscale",
-  "description": "Validate CSV, diff exports by ID, detect OpenAPI breaking changes, redact logs and compress images with local MCP tools. Check public API and MCP health with the TinyProbe CLI.",
+  "description": "Compare CSV files by ID, validate CSV and detect breaking changes in OpenAPI and JSON Schema locally.",
   "owner": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "plugins": [
     {
       "name": "tinyscale",
       "source": "./plugins/tinyscale",
-      "description": "Validate CSV, diff exports by ID, detect OpenAPI breaking changes, redact logs and compress images with local MCP tools. Check public API and MCP health with the TinyProbe CLI."
+      "description": "Compare CSV files by ID, validate CSV and detect breaking changes in OpenAPI and JSON Schema locally."
     }
   ]
 }

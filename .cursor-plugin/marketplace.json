@@ -7,7 +7,7 @@
     {
       "name": "tinyscale",
       "source": "./plugins/tinyscale",
-      "description": "Compare CSV files by ID, validate imports and detect breaking OpenAPI request changes locally."
+      "description": "Compare CSV files by ID, validate CSV and detect breaking changes in OpenAPI and JSON Schema locally."
     }
   ]
 }

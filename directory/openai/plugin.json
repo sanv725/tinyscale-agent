@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tinyscale",
-  "version": "0.24.2",
-  "description": "Compare and validate tables, check API changes, summarize logs, preview masking, convert data and recompress PNG samples.",
+  "version": "0.24.3",
+  "description": "Compare CSV by ID, validate CSV and detect OpenAPI or JSON Schema breaking changes on approved public or synthetic samples.",
   "author": {
     "name": "TinyScale",
     "url": "https://tinyscale.io"
@@ -14,8 +14,8 @@
     "com.openai": {
       "interface": {
         "displayName": "TinyScale",
-        "shortDescription": "Compare and check sample data",
-        "longDescription": "Compare two CSV exports by ID, validate rows before import, or check whether an API change breaks existing clients. Developers and analysts can also convert tables, summarize NDJSON logs, preview redaction on dummy text, recompress small PNGs and check response snapshots.\n\nTinyScale processes each approved public or synthetic sample remotely. Each call accepts up to 32 KiB of arguments. Keep private files, personal information and real credentials out of samples. The plugin cannot open local files or fetch URLs. No account or payment is required.",
+        "shortDescription": "CSV diff by ID and API checks",
+        "longDescription": "Compare two CSV exports by ID, validate rows before import, or detect OpenAPI and JSON Schema breaking changes. Developers and analysts can also convert tables, summarize NDJSON logs, preview redaction on dummy text, recompress small PNGs and check response snapshots.\n\nTinyScale processes each approved public or synthetic sample remotely. Each call accepts up to 32 KiB of arguments. Keep private files, personal information and real credentials out of samples. The plugin cannot open local files or fetch URLs. No account or payment is required.",
         "developerName": "TinyScale",
         "category": "Developer Tools",
         "capabilities": [

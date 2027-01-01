@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tinyscale",
-  "version": "0.24.2",
-  "description": "Compare CSV files by ID, validate imports and detect breaking OpenAPI request changes locally."
+  "version": "0.24.3",
+  "description": "Compare CSV files by ID, validate CSV and detect breaking changes in OpenAPI and JSON Schema locally."
 }

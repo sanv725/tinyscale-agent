@@ -40,7 +40,7 @@ function run() {
   try {
     // Resolve the pinned registry package outside the checkout and its .npmrc/node_modules.
     const proc = spawnSync('npm',['exec','--yes','--ignore-scripts','--registry=https://registry.npmjs.org',
-      '--package=tinyscale@0.24.2','--','tinyscale',...args],
+      '--package=tinyscale@0.24.3','--','tinyscale',...args],
       {cwd:dir, encoding:'utf8', timeout:300000, maxBuffer:1048576});
     if (proc.error) throw proc.error;
     const result = summary(mode,proc.status,JSON.parse(proc.stdout));

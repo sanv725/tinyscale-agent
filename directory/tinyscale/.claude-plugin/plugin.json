@@ -1,7 +1,7 @@
 {
   "name": "tinyscale",
-  "version": "0.24.2",
-  "description": "Compare and validate tables, check API changes, summarize logs, preview masking, convert data and recompress PNG samples.",
+  "version": "0.24.3",
+  "description": "Compare CSV by ID, validate CSV and detect OpenAPI or JSON Schema breaking changes on approved public or synthetic samples.",
   "author": {
     "name": "TinyScale",
     "url": "https://tinyscale.io"
