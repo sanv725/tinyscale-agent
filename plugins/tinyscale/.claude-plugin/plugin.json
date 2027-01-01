@@ -1,6 +1,6 @@
 {
   "name": "tinyscale",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "Validate CSV, diff exports by ID, detect OpenAPI breaking changes, redact logs and compress images with local MCP tools. Check public API and MCP health with the TinyProbe CLI.",
   "author": { "name": "TinyScale", "url": "https://tinyscale.io" },
   "homepage": "https://tinyscale.io",

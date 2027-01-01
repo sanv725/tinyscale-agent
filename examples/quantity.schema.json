@@ -1,0 +1,11 @@
+{
+  "version": "tinyimport.schema.v1",
+  "revision": 1,
+  "fields": [
+    {
+      "key": "quantity",
+      "type": "integer",
+      "required": true
+    }
+  ]
+}

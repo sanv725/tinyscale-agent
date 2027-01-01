@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "tinyscale": { "command": "npx", "args": ["-y", "tinyscale@0.21.0", "mcp"] }
+    "tinyscale": { "command": "npx", "args": ["-y", "tinyscale@0.22.0", "mcp"] }
   }
 }
