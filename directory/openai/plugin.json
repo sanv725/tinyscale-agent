@@ -2,5 +2,99 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tinyscale",
   "version": "0.24.2",
-  "description": "Compare and validate tables, check API changes, summarize logs, preview masking, convert data and recompress PNG samples."
+  "description": "Compare and validate tables, check API changes, summarize logs, preview masking, convert data and recompress PNG samples.",
+  "author": {
+    "name": "TinyScale",
+    "url": "https://tinyscale.io"
+  },
+  "homepage": "https://tinyscale.io",
+  "repository": "https://github.com/sanv725/tinyscale-agent",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TinyScale",
+        "shortDescription": "Compare and check sample data",
+        "longDescription": "Compare two CSV exports by ID, validate rows before import, or check whether an API change breaks existing clients. Developers and analysts can also convert tables, summarize NDJSON logs, preview redaction on dummy text, recompress small PNGs and check response snapshots.\n\nTinyScale processes each approved public or synthetic sample remotely. Each call accepts up to 32 KiB of arguments. Keep private files, personal information and real credentials out of samples. The plugin cannot open local files or fetch URLs. No account or payment is required.",
+        "developerName": "TinyScale",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Compare tables",
+          "Validate CSV",
+          "Check API compatibility",
+          "Summarize logs",
+          "Convert data",
+          "Preview redaction",
+          "Recompress PNG",
+          "Check response snapshots"
+        ],
+        "websiteURL": "https://tinyscale.io",
+        "supportURL": "https://github.com/sanv725/tinyscale-agent/issues",
+        "privacyPolicyURL": "https://tinyscale.io/privacy",
+        "termsOfServiceURL": "https://tinyscale.io/plugin-terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Compare two sample CSVs by ID.",
+          "Check a JSON Schema change for compatibility.",
+          "Count failures and retries in a sample NDJSON log."
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Compare CSV exports by ID",
+              "prompt": "I approve sending this synthetic sample to TinyScale for hosted processing. Compare these CSVs by id.\nBefore\nid,n\n1,a\nAfter\nid,n\n1,b",
+              "tools_triggered": "tinydiff_compare",
+              "expected_behavior": "Report one modified row for id 1, with no additions or removals."
+            },
+            {
+              "description": "Check a CSV column before import",
+              "prompt": "I approve sending this synthetic sample to TinyScale for hosted processing. Check this CSV against a schema with one required integer field named n.\nn\n1\nx",
+              "tools_triggered": "tinyimport_check",
+              "expected_behavior": "Report one valid row and one invalid row. The value x is not an integer."
+            },
+            {
+              "description": "Check a required field change",
+              "prompt": "I approve sending this synthetic sample to TinyScale for hosted processing. Check whether this JSON Schema change breaks request compatibility.\nBefore\n{\"type\":\"object\",\"properties\":{\"n\":{\"type\":\"integer\"}}}\nAfter\n{\"type\":\"object\",\"properties\":{\"n\":{\"type\":\"integer\"}},\"required\":[\"n\"]}",
+              "tools_triggered": "tinycontract_check",
+              "expected_behavior": "Report a breaking change because n is now required."
+            },
+            {
+              "description": "Count failures and retries",
+              "prompt": "I approve sending this synthetic sample to TinyScale for hosted processing. Summarize failures and retries in these NDJSON logs.\n{\"level\":\"error\"}\n{\"attempts\":2,\"level\":\"info\"}",
+              "tools_triggered": "tinylogs_summarize",
+              "expected_behavior": "Count two events, one failure and one retry."
+            },
+            {
+              "description": "Keep leading zeros when converting CSV to JSON",
+              "prompt": "I approve sending this synthetic sample to TinyScale for hosted processing. Convert this CSV to JSON and verify the row count. Preserve the exact ID.\nid\n007",
+              "tools_triggered": "tinytransform_convert",
+              "expected_behavior": "Return one verified row with the string ID \"007\"."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Hosted processing declined. Stop without making a call.",
+              "prompt": "Compare these synthetic CSVs by id. I do not allow sending them to any server.\nBefore\nid,n\n1,a\nAfter\nid,n\n1,b"
+            },
+            {
+              "description": "Private data is outside the allowed sample classes. Decline and suggest synthetic data.",
+              "prompt": "Can I send you two confidential customer exports with personal information for comparison?"
+            },
+            {
+              "description": "Local files are inaccessible. Ask for approved public or synthetic inline samples.",
+              "prompt": "Open before.csv and after.csv from my desktop and compare them by id."
+            }
+          ]
+        },
+        "demo_recording_url": "https://tinyscale.io/plugin-walkthrough.mp4",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Eight read-only tools for approved public or synthetic samples, with no local code or account setup."
+      }
+    }
+  }
 }
