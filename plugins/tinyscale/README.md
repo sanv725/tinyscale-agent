@@ -7,7 +7,7 @@ In Claude Code, install from the public marketplace with `/plugin install tinysc
 Try the [example exports](https://github.com/sanv725/tinyscale-agent/tree/main/examples) from a trusted folder.
 
 ```sh
-npx -y tinyscale@0.24.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.24.1 diff compare before.csv after.csv --key id
 ```
 
 One added, one removed and one modified row produce differences_found and exit 1. If a connected MCP tool only takes inline data, use synthetic examples. File access requires explicit directory selection. Hosted projects and public checks make network requests. Never send private exports to them.

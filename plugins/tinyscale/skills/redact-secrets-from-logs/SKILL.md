@@ -16,7 +16,7 @@ tinyscale redact support.txt --out review.txt
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.24.0 redact support.txt --out review.txt
+npx -y tinyscale@0.24.1 redact support.txt --out review.txt
 ```
 
 Write a new file. Report counts only. Detection can miss sensitive data. Require private review before sharing. Never show source text, matches or potentially sensitive output.
