@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tinyscale",
+  "version": "0.24.0",
+  "description": "Compare and validate tables, check API changes, summarize logs, preview masking, convert data and recompress PNG samples."
+}

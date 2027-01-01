@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tinyscale": {
+      "type": "http",
+      "url": "https://mcp.tinyscale.io/mcp/directory"
+    }
+  }
+}
