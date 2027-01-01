@@ -42,6 +42,10 @@ For an offline-only MCP connection, set the stdio command to `node` and argument
 
 For Codex, add the repository marketplace with `codex plugin marketplace add sanv725/tinyscale-agent` and select `tinyscale@tinyscale`. In Claude Code use `/plugin marketplace add sanv725/tinyscale-agent` and `/plugin install tinyscale@tinyscale`. Review plugin permissions before installation and start a fresh session. The local MCP launch uses npm. It does not grant unrestricted access to files.
 
+## MCP directory
+
+[TinyScale on Glama](https://glama.ai/mcp/servers/sanv725/tinyscale-agent) shows the registry record and current scan status. For the exact local tools available in your version, use MCP tools/list. Keep private files on your machine.
+
 ## Connect an agent
 
 For local MCP, configure stdio with command `npx` and arguments `["-y","tinyscale@0.23.0","mcp"]`. Keep private files on the CLI. For Claude Code or Codex, install only the skill you want from the [public repository](https://github.com/sanv725/tinyscale-agent).
