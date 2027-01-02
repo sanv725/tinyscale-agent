@@ -3,7 +3,7 @@
 Compare two exports locally, ignoring row order and preserving text IDs like `001`. Node.js 20+ and permission to run npm packages are enough. No signup, uploads, skills or MCP setup for these checks.
 
 ```sh
-npx -y tinyscale@0.25.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.26.0 diff compare before.csv after.csv --key id
 ```
 
 From the [example directory](https://github.com/sanv725/tinyscale-agent/tree/main/examples), the result includes
@@ -15,9 +15,9 @@ From the [example directory](https://github.com/sanv725/tinyscale-agent/tree/mai
 Exit 1 with `differences_found` means changes were found. Validate the JSON status before accepting a nonzero exit. For a first run npm downloads and caches the package. For private files keep the command local.
 
 ```sh
-npx -y tinyscale@0.25.0 csv validate uneven.csv
-npx -y tinyscale@0.25.0 contract check --before old.json --after new.json
-npx -y tinyscale@0.25.0 try import
+npx -y tinyscale@0.26.0 csv validate uneven.csv
+npx -y tinyscale@0.26.0 contract check --before old.json --after new.json
+npx -y tinyscale@0.26.0 try import
 ```
 
 [Compare csv-diff and TinyDiff](https://tinyscale.io/guides/csv-diff-vs-tinydiff) · [Python](https://tinyscale.io/guides/python-csv-comparison) · [DuckDB](https://tinyscale.io/guides/duckdb-vs-tinydiff) · [OpenAPI](https://tinyscale.io/guides/openapi-breaking-changes) · [GitHub Actions and project scripts](https://github.com/sanv725/tinyscale-agent/tree/main/actions)
@@ -29,14 +29,14 @@ For a nightly export, check the CSV structure before matching rows by key. For a
 Start with the [quoted CSV and duplicate ID examples](https://github.com/sanv725/tinyscale-agent/tree/main/examples#reconcile-a-multiline-export). The inputs are synthetic. To inspect what ships, run the following in a disposable folder before opening your own data.
 
 ```sh
-npm view tinyscale@0.25.0 dist.integrity scripts
-npm pack --ignore-scripts tinyscale@0.25.0
+npm view tinyscale@0.26.0 dist.integrity scripts
+npm pack --ignore-scripts tinyscale@0.26.0
 ```
 
 Review the archive and the [npm publication record](https://www.npmjs.com/package/tinyscale). Pin the version you reviewed. For the checks below, install once in a clean folder without lifecycle scripts or optional image codecs. The install needs registry access. Then disconnect the network and run the installed CLI from that folder.
 
 ```sh
-npm install --ignore-scripts --omit=optional --save-exact tinyscale@0.25.0
+npm install --ignore-scripts --omit=optional --save-exact tinyscale@0.26.0
 node node_modules/tinyscale/dist/tinyscale.mjs diff compare quoted-before.csv quoted-after.csv --key id
 node node_modules/tinyscale/dist/tinyscale.mjs contract check --before openapi-before.json --after openapi-after.json
 ```
@@ -48,14 +48,14 @@ Copy the synthetic examples into that folder first. Both commands exit 1 on thes
 From a trusted project root, run one command with Node.js 20+.
 
 ```sh
-npx -y tinyscale@0.25.0 setup
+npx -y tinyscale@0.26.0 setup
 ```
 
-Start a new Codex or Claude Code session. Ask it to compare two CSVs by ID, flag bad rows or review a JSON Schema change. Setup copies the CLI under `.tinyscale/cli` and nine task skills under both `.agents/skills` and `.claude/skills`. It needs no account and changes no global settings, project dependencies or MCP configuration. It skips matching files and refuses conflicts. Review existing copies before replacing old skills. Run setup on each machine. Image processing needs Node 22+ and optional sharp, available through the regular npm command.
+Start a new Codex or Claude Code session. Ask it to compare two CSVs by ID, flag bad rows or review a JSON Schema change. Setup copies the CLI under `.tinyscale/cli` and ten task skills under both `.agents/skills` and `.claude/skills`. It needs no account and changes no global settings, project dependencies or MCP configuration. It skips matching files and refuses conflicts. Review existing copies before replacing old skills. Run setup on each machine. Image processing needs Node 22+ and optional sharp, available through the regular npm command.
 
-Run `node .tinyscale/cli/0.25.0/tinyscale.mjs diff doctor` to check the engine. Release packages include a digest-checked native Blood engine for Apple silicon and x64 Linux with glibc 2.39 or newer. Other hosts use the portable parser with a 10,000-row limit per CSV. No compiler or install hook is needed.
+Run `node .tinyscale/cli/0.26.0/tinyscale.mjs diff doctor` to check the engine. Release packages include a digest-checked native Blood engine for Apple silicon and x64 Linux with glibc 2.39 or newer. Other hosts use the portable parser with a 10,000-row limit per CSV. No compiler or install hook is needed.
 
-For an offline-only MCP connection, set the stdio command to `node` and arguments to `["/absolute/project/.tinyscale/cli/0.25.0/tinyscale.mjs","mcp","--local-dir","/absolute/path/to/exports"]`. Authorize just one directory. Only CSV comparisons may open files there, by basename. All other tools take inline data. Use synthetic examples for inline tools and keep private rows out of prompts. Use `--diff-dir` instead for just the two comparison tools.
+For an offline-only MCP connection, set the stdio command to `node` and arguments to `["/absolute/project/.tinyscale/cli/0.26.0/tinyscale.mjs","mcp","--local-dir","/absolute/path/to/exports"]`. Authorize just one directory. Only CSV comparisons may open files there, by basename. All other tools take inline data. Use synthetic examples for inline tools and keep private rows out of prompts. Use `--diff-dir` instead for just the two comparison tools.
 
 ## Optional agent plugins
 
@@ -75,13 +75,13 @@ The directory supports table comparison, import validation, API compatibility ch
 
 ## Connect an agent
 
-For local MCP, configure stdio with command `npx` and arguments `["-y","tinyscale@0.25.0","mcp"]`. Keep private files on the CLI. For Claude Code or Codex, install only the skill you want from the [public repository](https://github.com/sanv725/tinyscale-agent).
+For local MCP, configure stdio with command `npx` and arguments `["-y","tinyscale@0.26.0","mcp"]`. Keep private files on the CLI. For Claude Code or Codex, install only the skill you want from the [public repository](https://github.com/sanv725/tinyscale-agent).
 
 ```sh
 npx skills add sanv725/tinyscale-agent --skill compare-csv-exports
 ```
 
-| Task and skill | Tool | Arguments after `npx -y tinyscale@0.25.0` |
+| Task and skill | Tool | Arguments after `npx -y tinyscale@0.26.0` |
 | --- | --- | --- |
 | [compare csv exports](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/compare-csv-exports) | TinyDiff | `diff compare before.csv after.csv --key id` |
 | [validate csv before import](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/validate-csv-before-import) | TinyImport | `csv validate input.csv` |
@@ -89,11 +89,54 @@ npx skills add sanv725/tinyscale-agent --skill compare-csv-exports
 | [redact secrets from logs](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/redact-secrets-from-logs) | TinyRedact | `redact support.txt --out review.txt` |
 | [analyze json logs](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/analyze-json-logs) | TinyLogs | `logs events.ndjson.gz --only failures` |
 | [compress images locally](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/compress-images-locally) | TinyOptimize | `optimize artwork.png --out preview.webp` |
+| [clean CSV duplicates](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/clean-csv-duplicates) | TinyClean | `clean messy-orders.csv --rules clean.json` |
 | [reconcile payments](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/reconcile-payments) | TinyReconcile | `reconcile orders.csv ledger.ndjson --rules reconcile.json` |
 | [convert csv json ndjson](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/convert-csv-json-ndjson) | TinyTransform | `transform records.csv --out records.ndjson` |
 | [check api and mcp health](https://github.com/sanv725/tinyscale-agent/tree/main/plugins/tinyscale/skills/check-api-and-mcp-health) | TinyProbe | `probe health.json` |
 
 [CSV walkthrough](https://tinyscale.io/guides/review-csv-before-import) · [Reusable examples](https://github.com/sanv725/tinyscale-agent/tree/main/examples) · [API compatibility](https://tinyscale.io/products/tinycontract)
+
+## Clean CSV and find duplicates locally with TinyClean
+
+TinyDedup groups identical rows after the transformations you explicitly request. Preview first. Nothing is uploaded. Use Node.js 20+ and a trusted local install for private data.
+
+From the [examples](https://github.com/sanv725/tinyscale-agent/tree/main/examples), run
+
+```sh
+npx -y tinyscale@0.26.0 clean messy-orders.csv --rules clean.json
+npx -y tinyscale@0.26.0 clean messy-orders.csv --rules clean.json --out cleaned.csv
+```
+
+The synthetic input is
+
+```csv
+order,currency,entry,net
+001,USD, settlement ,7.50
+001,USD,settlement,7.50
+1,USD,settlement,3.00
+```
+
+Use this clean.json file.
+
+```json
+{"version":"tinyclean.v1","keys":["order","currency"],"protected":["net"],"trim":["entry"]}
+```
+
+Expect kept records 1 and 3. Record 2 matches 1 after trimming. The IDs 001 and 1 remain distinct. Check accountingVerified and written in the report. Only --out creates a new file, and it never replaces an existing file.
+
+- Without keys, compare whole normalized rows. With keys, compare exact text on up to eight key columns. Keys and protected columns cannot be transformed. All columns are unchanged unless listed.
+- Trim runs first. To normalize required dates to ISO, add `"dates":[{"column":"day","format":"DD/MM/YYYY"}]` for a day column. Other supported formats are MM/DD/YYYY and YYYY-MM-DD. Specify the input convention. No guessing.
+- The report has one-based data record positions excluding the header, duplicate links, conflict groups and reject reasons. Changed cells include proposed edits even on withheld rows. Only the first 100 coordinates are shown. The output is re-encoded CSV. Quoting and line endings can change.
+- Exit 0 means ready. Exit 1 means review is needed and no file was written. Conflicting rows sharing a key are held together, including valid siblings of invalid dates. Blank keys and invalid dates are rejected. Exit 2 means the request failed, including invalid CSV, mismatched rules or spreadsheet escaping that would change a retained cell. This can include negative numbers. Keep the source.
+- Limits are 5,000,000 bytes per CSV, 10,000 data rows and 100 columns. For inline local MCP use only public or synthetic CSV up to 256 KiB. The preview returns positions and counts without cell values. No hosted cleanup endpoint.
+
+Call `tinyclean_preview` via local `npx -y tinyscale@0.26.0 mcp` with these arguments.
+
+```json
+{"data":"id,name\n001, A\n001,A\n1,B","rules":{"version":"tinyclean.v1","keys":["id"],"trim":["name"]}}
+```
+
+Blood checks classification and row coverage. The adapter compares cells and reads the output back. Exact equality does not establish real-world identity. Review duplicate groups before using the result for business decisions.
 
 ## Reconcile payments and refunds with TinyReconcile
 
@@ -130,7 +173,7 @@ order,currency,entry,net
 ```
 
 ```sh
-npx -y tinyscale@0.25.0 reconcile orders.csv ledger.ndjson --rules reconcile.json
+npx -y tinyscale@0.26.0 reconcile orders.csv ledger.ndjson --rules reconcile.json
 ```
 
 The two groups balance. Order 001 has a 10.00 charge and a −2.50 refund. Order 1 is separate. Change the refund to −2.51 to see a one-cent difference.
@@ -142,7 +185,7 @@ The two groups balance. Order 001 has a 10.00 charge and a −2.50 refund. Order
 - Exit 0 means `balanced`, 1 means `discrepancies_found`, and 2 means no verified result. Counts are per key. Review `leftOnly`, `rightOnly`, `amountMismatch` and `ambiguous`. Up to 100 issues include first record positions (1-based, excluding headers) and signed left-minus-right mismatch deltas in minor units. Keep reports private.
 - `accountingVerified` means Blood checked row coverage, signed sums and group classifications. It does not establish that source exports are complete, matching rules are correct or funds moved.
 
-For local stdio MCP use `npx -y tinyscale@0.25.0 mcp` and call `tinyreconcile_check` with the following public sample. The two inline tables together may use up to 256 KiB. No paths are accepted.
+For local stdio MCP use `npx -y tinyscale@0.26.0 mcp` and call `tinyreconcile_check` with the following public sample. The two inline tables together may use up to 256 KiB. No paths are accepted.
 
 ```json
 {"left":{"format":"csv","data":"id,cents\n001,750"},"right":{"format":"csv","data":"id,cents\n001,749"},"rules":{"version":"tinyreconcile.v1","mode":"exact","scale":0,"left":{"keys":["id"],"amount":"cents"},"right":{"keys":["id"],"amount":"cents"}}}
@@ -160,9 +203,9 @@ To check TinyScale's public API, save this as `health.json`.
 {"version":"tinyprobe.v1","kind":"health","url":"https://api.tinyscale.io/healthz","expect":{"service":"control-api","environment":"production","status":"ok"}}
 ```
 
-Run `npx -y tinyscale@0.25.0 probe health.json`. Check `ok`, `reason`, `status` and `attempts`. A 200 response can still fail the contract. Exit 0 means a match, 1 means a failed check and 2 means invalid input or an internal verification failure.
+Run `npx -y tinyscale@0.26.0 probe health.json`. Check `ok`, `reason`, `status` and `attempts`. A 200 response can still fail the contract. Exit 0 means a match, 1 means a failed check and 2 means invalid input or an internal verification failure.
 
-For an exact inventory of TinyScale's hosted MCP tools, save the following as `tools.json` and run `npx -y tinyscale@0.25.0 probe tools.json`.
+For an exact inventory of TinyScale's hosted MCP tools, save the following as `tools.json` and run `npx -y tinyscale@0.26.0 probe tools.json`.
 
 ```json
 {"version":"tinyprobe.v1","kind":"mcp","url":"https://mcp.tinyscale.io/mcp","tools":["tinyscale_discover","tinycontract_check"]}
@@ -181,19 +224,19 @@ For an exact inventory of TinyScale's hosted MCP tools, save the following as `t
 Run on Node.js 20+ in the directory that holds your files. No signup, upload or network call by the converter. Keep private data on disk. Use new output paths and treat the converted files as sensitive as the originals.
 
 ```sh
-npx -y tinyscale@0.25.0 transform records.csv --out records.ndjson
-npx -y tinyscale@0.25.0 transform records.ndjson --out records.json
-npx -y tinyscale@0.25.0 transform records.json --out copy.csv
+npx -y tinyscale@0.26.0 transform records.csv --out records.ndjson
+npx -y tinyscale@0.26.0 transform records.ndjson --out records.json
+npx -y tinyscale@0.26.0 transform records.json --out copy.csv
 ```
 
 The extensions select the formats. Use UTF-8 and a nonempty table. CSV has one header row. JSON is an array of flat objects. NDJSON and JSONL have one object per nonblank line. Every row must have the same unique, nonempty keys. Use two different formats. Column order follows the first record. Quoting, whitespace and line endings may change.
 
 - CSV cells are text by default. Leading zeros and empty strings survive. A JSON number, boolean or null going to ordinary CSV fails with `typed_csv_required`. Large numeric tokens stay exact between JSON and NDJSON.
-- For a reversible typed export, run `npx -y tinyscale@0.25.0 transform events.json --out typed.csv --csv typed`. Read back with `npx -y tinyscale@0.25.0 transform typed.csv --out restored.json --csv typed`. Each data cell starts with `j:` followed by one JSON scalar. Headers remain plain. Use this mode on both legs. Spreadsheet software can change values on its own.
+- For a reversible typed export, run `npx -y tinyscale@0.26.0 transform events.json --out typed.csv --csv typed`. Read back with `npx -y tinyscale@0.26.0 transform typed.csv --out restored.json --csv typed`. Each data cell starts with `j:` followed by one JSON scalar. Headers remain plain. Use this mode on both legs. Spreadsheet software can change values on its own.
 - Blood verifies the parsed output against the source, including header names, row order, counts and every typed value. Read the JSON summary on stdout and require `verified: true`. The CLI never overwrites a file. On failure it exits 2 and emits an error code without row data. Missing fields, nested records, duplicates and spreadsheet formula escapes that would alter a value fail closed.
 - Limits per side are 5,000,000 bytes, 10,000 records, 100 columns, 256 bytes per header, 65,536 bytes per field and 262,144 bytes per record. Quoting or repeating field names can exceed output limits.
 
-For a public or synthetic sample, start `npx -y tinyscale@0.25.0 mcp` and call local stdio tool `tinytransform_convert`. The model sees inline input and output. No file paths. Up to 256 KiB each way.
+For a public or synthetic sample, start `npx -y tinyscale@0.26.0 mcp` and call local stdio tool `tinytransform_convert`. The model sees inline input and output. No file paths. Up to 256 KiB each way.
 
 ```json
 {"version":"tinytransform.v1","from":"csv","to":"ndjson","data":"code,count\n007,42\n"}
@@ -208,9 +251,9 @@ Check `report.verified`, `report.rows` (1) and `report.verifiedCells` (2). The r
 Use Node.js 22+ with optional npm dependencies enabled for images. No account or upload. The CLI leaves the source alone and writes a new file only when the verified result is smaller. Use trusted local inputs. This tool is not a malware scanner or a metadata scrubber.
 
 ```sh
-npx -y tinyscale@0.25.0 optimize artwork.png --out preview.webp
-npx -y tinyscale@0.25.0 optimize photo.jpeg
-npx -y tinyscale@0.25.0 optimize clip.mp4
+npx -y tinyscale@0.26.0 optimize artwork.png --out preview.webp
+npx -y tinyscale@0.26.0 optimize photo.jpeg
+npx -y tinyscale@0.26.0 optimize clip.mp4
 ```
 
 Read the JSON fields `action`, `written`, `savedBytes` and `verification`. A successful `keep_original` writes nothing. Without `--out`, look for a sibling such as `photo.optimized.webp`. An existing output is never replaced. Invalid or unsupported inputs exit with code 2. The extension must agree with the contents.
@@ -218,9 +261,9 @@ Read the JSON fields `action`, `written`, `savedBytes` and `verification`. A suc
 - By default PNG, JPEG, WebP, GIF and still AVIF produce lossless WebP copies. Blood compares every decoded RGBA byte. Animated GIF and WebP must also match frame count, delay and loop count. WebP copies omit metadata. Keep originals for provenance, print and archival use. Unsupported profiles, orientation changes, APNG and high-bit-depth inputs are refused. Maximum 32 MiB, 16,777,216 pixels total, 128 frames and 16,383 per dimension.
 - For same-format JPEG use `--jpegtran /absolute/path/to/jpegtran` with a trusted libjpeg-turbo installation. This rewrites coding tables and requests marker copying.
 - MP4 (up to 128 MiB) trims only complete trailing free or skip boxes from simple, non-fragmented files. Retained bytes must match exactly. No video transcoding or playback validation. Most clips will stay unchanged.
-- Simple PDF (up to 16 MiB) requires a trusted local Python environment with pikepdf and pypdfium2. For example, run `npx -y tinyscale@0.25.0 optimize pages.pdf --python /absolute/path/to/venv/bin/python`. This recompresses streams and checks syntax, page geometry and identical renders at 144 dpi, up to 100 pages and 64 million rendered pixels. Use only for static, unsigned, unencrypted documents. A render check cannot certify accessibility, interactive behavior or print fidelity. Never take executable paths from an input file or an untrusted prompt.
+- Simple PDF (up to 16 MiB) requires a trusted local Python environment with pikepdf and pypdfium2. For example, run `npx -y tinyscale@0.26.0 optimize pages.pdf --python /absolute/path/to/venv/bin/python`. This recompresses streams and checks syntax, page geometry and identical renders at 144 dpi, up to 100 pages and 64 million rendered pixels. Use only for static, unsigned, unencrypted documents. A render check cannot certify accessibility, interactive behavior or print fidelity. Never take executable paths from an input file or an untrusted prompt.
 
-For a public synthetic sample, start `npx -y tinyscale@0.25.0 mcp` and call local stdio tool `tinyoptimize_image` with the following arguments. Only images up to 256 KiB decoded and 1,048,576 pixels total are accepted. No paths or helpers. The model can see the input and any returned `imageBase64`. Use the CLI for private assets.
+For a public synthetic sample, start `npx -y tinyscale@0.26.0 mcp` and call local stdio tool `tinyoptimize_image` with the following arguments. Only images up to 256 KiB decoded and 1,048,576 pixels total are accepted. No paths or helpers. The model can see the input and any returned `imageBase64`. Use the CLI for private assets.
 
 ```json
 {"version":"tinyoptimize.v1","imageBase64":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAANklEQVRIie3WuQkAQAwDwem/aV0VhgsWnAuMnjVOTwJ6kVy0gqaqWG2qwVmTKaoQeAkdfU3XDzLD/C7nwdQVAAAAAElFTkSuQmCC"}
@@ -249,8 +292,8 @@ tinyscale optimize photo.jpg --target-bytes 200000 --out budget.webp
 Run on Node.js 20 or later. Keep private files on the machine that holds them. No workspace, upload or payment is required. After installation the CLI runs offline.
 
 ```sh
-npx -y tinyscale@0.25.0 logs events.ndjson
-npx -y tinyscale@0.25.0 logs events.ndjson.gz --only failures
+npx -y tinyscale@0.26.0 logs events.ndjson
+npx -y tinyscale@0.26.0 logs events.ndjson.gz --only failures
 ```
 
 Use UTF-8 NDJSON with one JSON object per line. The CLI streams gzip for .gz and .gzip files. Use `--only retries` to isolate retries. Try these two synthetic lines. Expect two counted events, one failure, one retry and one unique job.
@@ -260,7 +303,7 @@ Use UTF-8 NDJSON with one JSON object per line. The CLI streams gzip for .gz and
 {"level":"info","jobId":"sample","attempts":2,"status":200}
 ```
 
-For synthetic or public samples only, run `npx -y tinyscale@0.25.0 mcp` and call local stdio tool `tinylogs_summarize`. The model can see inline input. Use a string of at most 256 KiB and omit file paths.
+For synthetic or public samples only, run `npx -y tinyscale@0.26.0 mcp` and call local stdio tool `tinylogs_summarize`. The model can see inline input. Use a string of at most 256 KiB and omit file paths.
 
 ```json
 {"version":"tinylogs.v1","ndjson":"{\"status\":503,\"attempts\":2}","only":"retries"}
@@ -280,14 +323,14 @@ Include at least one of `event`, `level`, `outcome` (nonblank strings) or intege
 Use Node.js 20 or later. No workspace or payment is required. For private files run this command locally, without putting file contents into chat.
 
 ```sh
-npx -y tinyscale@0.25.0 redact support.txt --out review.txt
+npx -y tinyscale@0.26.0 redact support.txt --out review.txt
 ```
 
 The CLI reads one regular UTF-8 file up to 256 KiB. It creates a new owner-only file, refuses overwrites and prints counts without the text. Exit 0 means processing finished. Exit 2 means the operation failed. Discard incomplete output. **Review the copy before sharing it.** A count of zero does not guarantee the absence of sensitive data.
 
 Rules cover common email addresses, international and formatted North American phone numbers, IP addresses, HTTP credentials, cookie headers, common token formats, URL credentials, selected signed URL parameters and PEM private-key blocks. This is plain-text masking. Check structured formats separately. Encoded values, unusual syntax, full names and postal addresses may remain.
 
-For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.25.0 mcp` and call `tinyredact_preview` with the following arguments.
+For a synthetic example only, start local stdio MCP with `npx -y tinyscale@0.26.0 mcp` and call `tinyredact_preview` with the following arguments.
 
 ```json
 {"version":"tinyredact.v1","text":"Ticket 4 from demo@example.invalid"}
@@ -297,7 +340,7 @@ Expect one replacement and `Ticket 4 from [REDACTED]`. The model sees all input 
 
 ## Validate CSV locally with TinyImport
 
-Run `npx -y tinyscale@0.25.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
+Run `npx -y tinyscale@0.26.0 import check input.csv --schema schema.json` before upload. For a CSV with a quantity column, use this schema.
 
 ```json
 {"version":"tinyimport.schema.v1","revision":1,"fields":[{"key":"quantity","type":"integer","required":true}]}
@@ -310,7 +353,7 @@ For synthetic inline data call the local MCP tool `tinyimport_check` with versio
 ## Check for breaking API changes locally
 
 ~~~sh
-npx -y tinyscale@0.25.0 contract check --before old.json --after new.json
+npx -y tinyscale@0.26.0 contract check --before old.json --after new.json
 ~~~
 
 TinyContract checks JSON Schema objects and a subset of OpenAPI 3.1 JSON. For standalone responses add `--direction response`. Exit 0 means compatible within the supported rules, 1 means breaking and 2 means unknown or invalid. Inspect the first change and its synthetic example. Never approve an unknown result automatically.
@@ -320,7 +363,7 @@ Use the local MCP tool `tinycontract_check` with version `tinycontract.v1` and t
 ## Compare two exports locally
 
 ~~~sh
-npx -y tinyscale@0.25.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.26.0 diff compare before.csv after.csv --key id
 ~~~
 
 TinyDiff compares by unique key without uploading files. Exit 1 means differences. Use local MCP tool `tinydiff_compare` for small examples. Read the [TinyDiff guide](https://api.tinyscale.io/tinydiff.md) before using hosted comparisons.
@@ -330,9 +373,9 @@ TinyDiff compares by unique key without uploading files. Exit 1 means difference
 With Node.js 20 or later, run one of these commands in a fresh folder.
 
 ~~~sh
-npx -y tinyscale@0.25.0 try waitlist
-npx -y tinyscale@0.25.0 try import
-npx -y tinyscale@0.25.0 csv validate ./customers.csv
+npx -y tinyscale@0.26.0 try waitlist
+npx -y tinyscale@0.26.0 try import
+npx -y tinyscale@0.26.0 csv validate ./customers.csv
 ~~~
 
 The waitlist command creates a private 72-hour preview. Look for `verified: true`,

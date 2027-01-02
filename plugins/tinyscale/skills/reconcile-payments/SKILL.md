@@ -13,7 +13,7 @@ Confirm the matching keys, currency, time window, amount units and refund signs.
 tinyscale reconcile orders.csv ledger.ndjson --rules reconcile.json
 ```
 
-If package execution is permitted, the pinned equivalent is `npx -y tinyscale@0.25.0 reconcile orders.csv ledger.ndjson --rules reconcile.json`. Node.js 20+ required.
+If package execution is permitted, the pinned equivalent is `npx -y tinyscale@0.26.0 reconcile orders.csv ledger.ndjson --rules reconcile.json`. Node.js 20+ required.
 
 For one row per key, use a rules file like this.
 

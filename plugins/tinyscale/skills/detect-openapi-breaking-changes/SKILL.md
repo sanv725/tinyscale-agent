@@ -16,7 +16,7 @@ tinyscale contract check --before old.json --after new.json
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.25.0 contract check --before old.json --after new.json
+npx -y tinyscale@0.26.0 contract check --before old.json --after new.json
 ```
 
 Use the base revision as before. For standalone response schemas add `--direction response`. Exit 0 means compatible under supported rules, 1 means breaking and 2 is inconclusive. Summarize changes. Never treat an unsupported schema as compatible.

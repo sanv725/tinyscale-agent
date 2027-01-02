@@ -16,7 +16,7 @@ tinyscale probe health.json
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.25.0 probe health.json
+npx -y tinyscale@0.26.0 probe health.json
 ```
 
 CLI only. Use a trusted contract for an authorized public service. For the TinyScale example use `{"version":"tinyprobe.v1","kind":"mcp","url":"https://mcp.tinyscale.io/mcp","tools":["tinyscale_discover","tinycontract_check"]}`. No credentials, private hosts or tool calls. Report ok, reason, status and attempts. Exit 1 means failed check, 2 means incomplete.

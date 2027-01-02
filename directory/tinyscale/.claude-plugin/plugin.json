@@ -1,6 +1,6 @@
 {
   "name": "tinyscale",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Compare CSV by ID, validate CSV and detect OpenAPI or JSON Schema breaking changes on approved public or synthetic samples.",
   "author": {
     "name": "TinyScale",

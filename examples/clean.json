@@ -1,0 +1,6 @@
+{
+  "version": "tinyclean.v1",
+  "keys": ["order","currency"],
+  "protected": ["net"],
+  "trim": ["entry"]
+}

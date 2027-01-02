@@ -16,7 +16,7 @@ tinyscale diff compare before.csv after.csv --key id
 If the CLI is missing, use this pinned alternative only when package execution is allowed. For offline use, add `--offline` after `npx`.
 
 ```sh
-npx -y tinyscale@0.25.0 diff compare before.csv after.csv --key id
+npx -y tinyscale@0.26.0 diff compare before.csv after.csv --key id
 ```
 
 Use an existing unique column shared by both files. Keep leading zeros. Report added, removed, modified and unchanged counts. Exit 1 with differences_found is a successful comparison. Stop on malformed input or duplicate keys.
